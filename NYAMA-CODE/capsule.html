@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYAMA | Chapitre I — Le Courrier du Fouta</title>
+    <meta name="description" content="Chapitre I : Daminé — Le Courrier du Fouta. Lépi guinéen & denim déconstruit. La première capsule NYAMA, un pont entre Paris et Conakry.">
+    <meta property="og:title" content="NYAMA — Le Courrier du Fouta">
+    <meta property="og:description" content="Porter une terre, habiller son histoire.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ── HERO SPLIT ── */
+        .capsule-hero {
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: 55% 45%;
+            min-height: calc(100vh - 80px);
+        }
+        .capsule-hero-img {
+            position: relative;
+            overflow: hidden;
+            background: #2D1300;
+        }
+        .capsule-hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+        .capsule-hero-img .hero-caption {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            font-size: .6rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: rgba(245,234,212,.4);
+        }
+        .capsule-hero-text {
+            padding: 5rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(193,133,83,.15);
+        }
+        .capsule-chapter {
+            font-size: .65rem;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: rgba(193,133,83,.6);
+            display: block;
+            margin-bottom: .6rem;
+        }
+        .capsule-hero-text h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 3.5vw, 3rem);
+            font-weight: 400;
+            letter-spacing: .04em;
+            line-height: 1.15;
+            color: #F5EAD4;
+            margin-bottom: .6rem;
+        }
+        .capsule-hero-text .sub-origin {
+            font-size: .75rem;
+            letter-spacing: .12em;
+            color: rgba(245,234,212,.4);
+            margin-bottom: 2.5rem;
+        }
+        .hero-divider {
+            width: 30px;
+            height: 1px;
+            background: #C18553;
+            margin-bottom: 2rem;
+        }
+        .capsule-hero-text p {
+            font-size: .92rem;
+            color: rgba(245,234,212,.75);
+            line-height: 1.95;
+            margin-bottom: 1rem;
+        }
+        .capsule-quote {
+            margin: 2rem 0;
+            padding-left: 1.2rem;
+            border-left: 2px solid #C18553;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: rgba(245,234,212,.7);
+            line-height: 1.7;
+        }
+        .btn-capsule {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: .9rem 2.4rem;
+            background: transparent;
+            border: 1px solid rgba(193,133,83,.45);
+            color: rgba(245,234,212,.75);
+            font-family: 'Alata', sans-serif;
+            font-size: .68rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background .25s, border-color .25s, color .25s;
+        }
+        .btn-capsule:hover {
+            background: #C18553;
+            border-color: #C18553;
+            color: #231713;
+        }
+
+        /* ── MATIÈRES ── */
+        .capsule-matieres {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: 1px solid rgba(193,133,83,.15);
+        }
+        .matiere-block {
+            padding: 5rem 4rem;
+            border-right: 1px solid rgba(193,133,83,.1);
+        }
+        .matiere-block:last-child { border-right: none; }
+        .matiere-num {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3.5rem;
+            color: rgba(193,133,83,.12);
+            line-height: 1;
+            display: block;
+            margin-bottom: 1rem;
+        }
+        .matiere-label {
+            font-size: .65rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: #C18553;
+            display: block;
+            margin-bottom: .8rem;
+        }
+        .matiere-block h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #F5EAD4;
+            margin-bottom: 1rem;
+        }
+        .matiere-block p {
+            font-size: .88rem;
+            color: rgba(245,234,212,.6);
+            line-height: 1.9;
+        }
+
+        /* ── PIÈCES DE LA CAPSULE ── */
+        .capsule-pieces {
+            padding: 6rem 48px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .pieces-header {
+            margin-bottom: 3.5rem;
+        }
+        .pieces-label {
+            display: inline-flex;
+            align-items: center;
+            gap: .8rem;
+            font-size: .65rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: #C18553;
+            margin-bottom: .9rem;
+        }
+        .pieces-label::after {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: #C18553;
+        }
+        .pieces-header h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 400;
+            letter-spacing: .04em;
+            color: #F5EAD4;
+        }
+        .pieces-header h2 em { font-style: italic; color: #C18553; }
+
+        .pieces-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+        .piece-card {
+            position: relative;
+            overflow: hidden;
+            background: #1a100d;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+        .piece-card-img {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background: #2D1300;
+        }
+        .piece-card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform .6s cubic-bezier(.25,.46,.45,.94);
+        }
+        .piece-card:hover .piece-card-img img { transform: scale(1.04); }
+        .piece-card-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            font-size: .58rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            background: rgba(35,23,19,.85);
+            color: #C18553;
+            padding: .3rem .65rem;
+            border: 1px solid rgba(193,133,83,.3);
+        }
+        .piece-card-info {
+            padding: 1.4rem 1.6rem 1.8rem;
+        }
+        .piece-card-info .piece-origin {
+            font-size: .6rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: rgba(245,234,212,.35);
+            display: block;
+            margin-bottom: .45rem;
+        }
+        .piece-card-info h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: .04em;
+            color: #F5EAD4;
+            margin-bottom: .5rem;
+        }
+        .piece-card-info .piece-price {
+            font-size: .82rem;
+            color: #C18553;
+            letter-spacing: .08em;
+            margin-bottom: 1rem;
+        }
+        .btn-piece {
+            display: block;
+            width: 100%;
+            padding: .7rem 1rem;
+            background: transparent;
+            border: 1px solid rgba(193,133,83,.35);
+            color: rgba(245,234,212,.7);
+            font-family: 'Alata', sans-serif;
+            font-size: .6rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            text-align: center;
+            text-decoration: none;
+            transition: background .25s, border-color .25s, color .25s;
+        }
+        .btn-piece:hover {
+            background: #C18553;
+            border-color: #C18553;
+            color: #231713;
+        }
+
+        /* ── CTA BAS ── */
+        .capsule-cta {
+            padding: 5rem 48px;
+            text-align: center;
+            border-top: 1px solid rgba(193,133,83,.15);
+        }
+        .capsule-cta p {
+            font-size: .88rem;
+            color: rgba(245,234,212,.5);
+            max-width: 480px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.85;
+        }
+
+        /* ── REVEAL ── */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.active { opacity: 1; transform: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .capsule-hero { grid-template-columns: 1fr; min-height: auto; }
+            .capsule-hero-img { height: 65vw; min-height: 320px; }
+            .capsule-hero-text { padding: 3rem 24px; border-left: none; border-top: 1px solid rgba(193,133,83,.15); }
+            .capsule-matieres { grid-template-columns: 1fr; }
+            .matiere-block { padding: 3.5rem 24px; border-right: none; border-bottom: 1px solid rgba(193,133,83,.1); }
+            .capsule-pieces { padding: 4rem 24px; }
+            .pieces-grid { grid-template-columns: 1fr 1fr; }
+            .capsule-cta { padding: 4rem 24px; }
+        }
+        @media (max-width: 560px) {
+            .pieces-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body class="page-capsule">
+
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="book.html" class="hover-underline">L'Univers</a>
+            <a href="presence.html" class="hover-underline">Notre Présence</a>
+            <a href="contact.html" class="hover-underline">Nous Contacter</a>
+            <a href="boutique.html" class="hover-underline">Boutique</a>
+        </div>
+        <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">NYAMA</a></div>
+        <div class="nav-access">
+            <div class="nav-auth" id="navAuth"></div>
+            <a href="#" class="cart-trigger">Panier (0)</a>
+        </div>
+    </nav>
+
+    <!-- ── HERO SPLIT ── -->
+    <div class="capsule-hero">
+        <div class="capsule-hero-img">
+            <img src="assets/kim-assis.jpg" alt="Le Courrier du Fouta — Kimono NYAMA">
+            <span class="hero-caption">Kimono "Tyémantyé" · Color Club, Conakry</span>
+        </div>
+        <div class="capsule-hero-text">
+            <span class="capsule-chapter">Chapitre I · Daminé</span>
+            <h1>Le Courrier<br>du Fouta</h1>
+            <p class="sub-origin">Conakry × Paris — 2024</p>
+            <div class="hero-divider"></div>
+            <p>Cet ensemble est le porte-drapeau de notre première capsule. Il utilise le <strong style="color:#F5EAD4;">Lépi</strong>, une cotonnade traditionnelle teinte à l'indigo naturel, symbole de pureté et de prestige dans la culture peule.</p>
+            <p>En le mariant au <strong style="color:#F5EAD4;">denim déconstruit</strong>, nous créons un pont entre le bitume parisien et les racines ancestrales.</p>
+            <blockquote class="capsule-quote">
+                "Ce n'est plus un vêtement, c'est une correspondance qui traverse l'Atlantique."
+            </blockquote>
+            <a href="boutique.html" class="btn-capsule ripple-btn">Explorer la boutique</a>
+        </div>
+    </div>
+
+    <!-- ── MATIÈRES ── -->
+    <div class="capsule-matieres">
+        <div class="matiere-block reveal">
+            <span class="matiere-num">I</span>
+            <span class="matiere-label">Matière première</span>
+            <h3>Le Lépi guinéen</h3>
+            <p>Cotonnade traditionnelle de Guinée, tissée à la main et teinte à l'indigo naturel. Chaque mètre de lépi porte des siècles de savoir-faire et une couleur que seules les mains du Fouta savent produire. Nous le sélectionnons au marché de Madina, à Conakry.</p>
+        </div>
+        <div class="matiere-block reveal">
+            <span class="matiere-num">II</span>
+            <span class="matiere-label">La seconde vie</span>
+            <h3>Le Denim déconstruit</h3>
+            <p>L'Afrique est devenue la principale décharge des vêtements rejetés par l'Occident. Nous prélevons le denim dans ces marchés de friperies pour lui offrir une seconde existence. Déconstruit, retaillé, reconstruit à la main — chaque effilochage devient signature.</p>
+        </div>
+    </div>
+
+    <!-- ── PIÈCES DE LA CAPSULE ── -->
+    <section class="capsule-pieces">
+        <div class="pieces-header reveal">
+            <span class="pieces-label">Les pièces</span>
+            <h2>Six créations,<br><em>six mémoires</em></h2>
+        </div>
+
+        <div class="pieces-grid">
+
+            <a href="product.html?id=kimono" class="piece-card reveal">
+                <div class="piece-card-img">
+                    <img src="assets/IMG_5247.jpg" alt="Kimono Tyémantyé" loading="lazy">
+                    <span class="piece-card-badge">Pièce 01</span>
+                </div>
+                <div class="piece-card-info">
+                    <span class="piece-origin">Denim recyclé & Lépi de Guinée</span>
+                    <h3>Le Kimono "Tyémantyé"</h3>
+                    <p class="piece-price">245,00 €</p>
+                    <span class="btn-piece">Découvrir la pièce</span>
+                </div>
+            </a>
+
+            <a href="product.html?id=jean" class="piece-card reveal">
+                <div class="piece-card-img">
+                    <img src="assets/kim-fond-brun.jpg" alt="Le Jean ORdures" loading="lazy">
+                    <span class="piece-card-badge">Pièce 02</span>
+                </div>
+                <div class="piece-card-info">
+                    <span class="piece-origin">Denim reconstruit, coutures à la main</span>
+                    <h3>Le Jean ORdures</h3>
+                    <p class="piece-price">185,00 €</p>
+                    <span class="btn-piece">Découvrir la pièce</span>
+                </div>
+            </a>
+
+            <a href="product.html?id=chemise" class="piece-card reveal">
+                <div class="piece-card-img">
+                    <img src="assets/IMG_5223.jpg" alt="La Chemise ORdures" loading="lazy">
+                    <span class="piece-card-badge">Pièce 03</span>
+                </div>
+                <div class="piece-card-info">
+                    <span class="piece-origin">Coton & fragments de lépi, patchwork</span>
+                    <h3>La Chemise ORdures</h3>
+                    <p class="piece-price">155,00 €</p>
+                    <span class="btn-piece">Découvrir la pièce</span>
+                </div>
+            </a>
+
+            <a href="product.html?id=robe" class="piece-card reveal">
+                <div class="piece-card-img">
+                    <img src="assets/IMG_5231.jpg" alt="La Robe ORdures" loading="lazy">
+                    <span class="piece-card-badge">Pièce 04</span>
+                </div>
+                <div class="piece-card-info">
+                    <span class="piece-origin">Denim & lépi, coupe longue unisexe</span>
+                    <h3>La Robe ORdures</h3>
+                    <p class="piece-price">215,00 €</p>
+                    <span class="btn-piece">Découvrir la pièce</span>
+                </div>
+            </a>
+
+            <a href="product.html?id=cargo" class="piece-card reveal">
+                <div class="piece-card-img">
+                    <img src="assets/IMG_5271.jpg" alt="Le Cargo ORdures" loading="lazy">
+                    <span class="piece-card-badge">Pièce 05</span>
+                </div>
+                <div class="piece-card-info">
+                    <span class="piece-origin">Denim multi-poches, teinte indigo</span>
+                    <h3>Le Cargo ORdures</h3>
+                    <p class="piece-price">195,00 €</p>
+                    <span class="btn-piece">Découvrir la pièce</span>
+                </div>
+            </a>
+
+            <a href="product.html?id=totbag" class="piece-card reveal">
+                <div class="piece-card-img">
+                    <img src="assets/IMG_2663.jpg" alt="Le Totbag ORdures" loading="lazy">
+                    <span class="piece-card-badge">Pièce 06</span>
+                </div>
+                <div class="piece-card-info">
+                    <span class="piece-origin">Lépi artisanal, finitions cauris</span>
+                    <h3>Le Totbag ORdures</h3>
+                    <p class="piece-price">65,00 €</p>
+                    <span class="btn-piece">Découvrir la pièce</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- ── CTA BAS ── -->
+    <div class="capsule-cta reveal">
+        <span style="font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:#C18553;display:block;margin-bottom:1rem;">Daminé — Le commencement</span>
+        <p>Six pièces numérotées. Une seule capsule. Assemblées à la main à Conakry par les artisans du Color Club. Quand elles sont parties, elles sont parties.</p>
+        <a href="boutique.html" class="btn-capsule ripple-btn">Voir toute la boutique</a>
+    </div>
+
+    <footer>
+        <div class="footer-content reveal">
+            <div class="footer-logo">NYAMA</div>
+            <p>SOBRIÉTÉ • FIERTÉ • HÉRITAGE</p>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/nyama.paris" target="_blank" rel="noopener" aria-label="Instagram NYAMA">Instagram</a>
+                <a href="book.html" aria-label="L'Univers">Archives</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NYAMA - Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <div id="cart-drawer" class="hidden" aria-hidden="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="auth.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script src="nav.js"></script>
+    <script>
+        initNavAuth();
+
+        const revealAll = () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', revealAll);
+        window.addEventListener('load', revealAll);
+
+        document.querySelectorAll('.ripple-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const ripple = document.createElement('span');
+                ripple.classList.add('ripple-effect');
+                this.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+    </script>
+</body>
+</html>

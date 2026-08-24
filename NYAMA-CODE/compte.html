@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYAMA | Mon Compte</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --or: #C18553; --creme: #F5EAD4; --noir: #231713; --brun: #2D1300; --gris: rgba(193,133,83,.15);
+      --ff-titre: 'Playfair Display', Georgia, serif; --ff-body: 'Alata', sans-serif;
+    }
+    .compte-page { max-width: 760px; margin: 0 auto; padding: 140px 24px 100px; }
+    .compte-eyebrow {
+      font-size: .65rem; letter-spacing: .28em; text-transform: uppercase; color: var(--or);
+      display: block; margin-bottom: 1rem;
+    }
+    .compte-page h1 {
+      font-family: var(--ff-titre); font-size: clamp(2rem, 5vw, 3rem); font-weight: 400;
+      letter-spacing: .05em; margin-bottom: 3rem;
+    }
+
+    .compte-card {
+      background: var(--brun); border: 1px solid var(--gris);
+      padding: 2rem 2.5rem; margin-bottom: 1.5rem;
+    }
+    .compte-card-label {
+      font-size: .6rem; letter-spacing: .22em; text-transform: uppercase;
+      color: rgba(245,234,212,.35); margin-bottom: .7rem; display: block;
+    }
+    .compte-card-value { font-size: .95rem; color: var(--creme); }
+
+    /* Wishlist */
+    .wishlist-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .wishlist-item {
+      background: rgba(245,234,212,.04); border: 1px solid var(--gris);
+      padding: 1rem; display: flex; flex-direction: column; gap: .6rem; position: relative;
+    }
+    .wishlist-item-name { font-size: .82rem; color: var(--creme); line-height: 1.4; }
+    .wishlist-item-price { font-size: .75rem; color: var(--or); }
+    .wishlist-item a {
+      font-size: .62rem; letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(245,234,212,.45); text-decoration: none; transition: color .2s;
+    }
+    .wishlist-item a:hover { color: var(--or); }
+    .wishlist-remove {
+      position: absolute; top: .6rem; right: .6rem;
+      background: none; border: none; color: rgba(245,234,212,.25);
+      cursor: pointer; font-size: .8rem; transition: color .2s; line-height: 1;
+    }
+    .wishlist-remove:hover { color: rgba(245,234,212,.7); }
+    .wishlist-empty {
+      font-size: .85rem; color: rgba(245,234,212,.35); padding: .5rem 0;
+      font-style: italic;
+    }
+
+    /* Commandes */
+    .orders-empty {
+      font-size: .85rem; color: rgba(245,234,212,.35); padding: .3rem 0;
+    }
+    .order-row {
+      display: grid; grid-template-columns: 1fr auto auto;
+      gap: 1rem; align-items: center; padding: .9rem 0;
+      border-bottom: 1px solid var(--gris); font-size: .85rem;
+    }
+    .order-row-id { color: rgba(245,234,212,.5); font-size: .72rem; letter-spacing: .08em; }
+    .order-row-total { color: var(--or); }
+    .order-row-status {
+      font-size: .6rem; letter-spacing: .15em; text-transform: uppercase;
+      padding: .25rem .6rem; border: 1px solid rgba(193,133,83,.3); color: var(--or);
+    }
+
+    /* ── RANK CARD ─────────────────────────────────────── */
+    .rank-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 1.8rem;
+    }
+    .rank-info { flex: 1; min-width: 0; }
+    .rank-grade-badge {
+      font-size: .52rem; letter-spacing: .3em; text-transform: uppercase;
+      color: rgba(193,133,83,.45); display: block; margin-bottom: .6rem;
+    }
+    .rank-title {
+      font-family: var(--ff-titre); font-size: clamp(2rem,5vw,2.8rem);
+      font-weight: 400; color: var(--creme); letter-spacing: .04em; line-height: 1;
+    }
+    .rank-score-box {
+      flex-shrink: 0; text-align: center; padding: .5rem 1rem;
+      border: 1px solid rgba(193,133,83,.2);
+    }
+    .rank-score-box small {
+      display: block; font-size: .48rem; letter-spacing: .22em;
+      text-transform: uppercase; color: rgba(245,234,212,.3); margin-bottom: .25rem;
+    }
+    .rank-score-num { font-size: .9rem; color: var(--or); letter-spacing: .1em; }
+
+    .rank-bar-track { height: 1px; background: rgba(245,234,212,.1); margin-bottom: .6rem; }
+    .rank-bar-fill  { height: 100%; width: 0; background: rgba(193,133,83,.45); transition: width 1.2s cubic-bezier(.4,0,.2,1); }
+    .rank-next-txt  { font-size: .58rem; letter-spacing: .12em; color: rgba(245,234,212,.22); }
+
+    .rank-breakdown {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      margin-top: 1.6rem; padding-top: 1.2rem;
+      border-top: 1px solid rgba(245,234,212,.05);
+    }
+    .rank-bd-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: .4rem .5rem .4rem 0; font-size: .68rem;
+      color: rgba(245,234,212,.32); border-bottom: 1px solid rgba(245,234,212,.04);
+    }
+    .rank-bd-pts { color: var(--or); font-size: .65rem; }
+
+    /* Grade 2 — Initié */
+    .rank-grade-2 .rank-grade-badge { color: rgba(193,133,83,.7); }
+    .rank-grade-2 .rank-bar-fill    { background: var(--or); }
+    .rank-grade-2 .rank-score-box   { border-color: rgba(193,133,83,.35); }
+
+    /* Grade 3 — Grand Initié */
+    .rank-grade-3 {
+      border-color: rgba(193,133,83,.4);
+      box-shadow: inset 0 0 40px rgba(193,133,83,.06);
+    }
+    .rank-grade-3 .rank-grade-badge { color: var(--or); }
+    .rank-grade-3 .rank-title       { color: #e8c97a; }
+    .rank-grade-3 .rank-bar-fill    { background: linear-gradient(90deg, var(--or), #e8c97a); }
+    .rank-grade-3 .rank-score-box   { border-color: rgba(193,133,83,.5); }
+
+    /* Actions */
+    .compte-actions { margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-compte-primary {
+      padding: .75rem 2rem; background: transparent;
+      border: 1px solid rgba(193,133,83,.4); color: rgba(245,234,212,.7);
+      font-family: var(--ff-body); font-size: .68rem; letter-spacing: .2em;
+      text-transform: uppercase; cursor: pointer; transition: all .25s; text-decoration: none;
+      display: inline-block;
+    }
+    .btn-compte-primary:hover { background: rgba(193,133,83,.1); border-color: var(--or); color: var(--creme); }
+    .btn-signout {
+      padding: .75rem 2rem; background: transparent;
+      border: 1px solid rgba(245,234,212,.12); color: rgba(245,234,212,.3);
+      font-family: var(--ff-body); font-size: .68rem; letter-spacing: .2em;
+      text-transform: uppercase; cursor: pointer; transition: all .25s;
+    }
+    .btn-signout:hover { color: rgba(245,234,212,.6); border-color: rgba(245,234,212,.3); }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="book.html" class="hover-underline">L'Univers</a>
+      <a href="contact.html" class="hover-underline">Nous Contacter</a>
+      <a href="boutique.html" class="hover-underline">Boutique</a>
+    </div>
+    <div class="logo"><a href="index.html" style="text-decoration:none;color:inherit;">NYAMA</a></div>
+    <div class="nav-access">
+      <div class="nav-auth" id="navAuth"></div>
+      <a href="#" class="cart-trigger">Panier (0)</a>
+    </div>
+  </nav>
+
+  <div class="compte-page">
+    <span class="compte-eyebrow">Espace privé</span>
+    <h1>Mon Compte</h1>
+
+    <!-- Profil -->
+    <div class="compte-card">
+      <span class="compte-card-label">Connecté en tant que</span>
+      <p class="compte-card-value" id="userEmail"></p>
+    </div>
+
+    <!-- Rang NYAMA -->
+    <div class="compte-card rank-grade-1" id="rankCard">
+      <span class="compte-card-label">Rang NYAMA</span>
+      <div class="rank-header">
+        <div class="rank-info">
+          <span class="rank-grade-badge" id="rankGradeBadge">—</span>
+          <div class="rank-title" id="rankTitle">—</div>
+        </div>
+        <div class="rank-score-box">
+          <small>Score</small>
+          <div class="rank-score-num" id="rankScore">0 pts</div>
+        </div>
+      </div>
+      <div class="rank-bar-track">
+        <div class="rank-bar-fill" id="rankBarFill"></div>
+      </div>
+      <div class="rank-next-txt" id="rankNextTxt">Chargement…</div>
+      <div class="rank-breakdown">
+        <div class="rank-bd-row"><span>Ancienneté</span><span class="rank-bd-pts" id="rbS">—</span></div>
+        <div class="rank-bd-row"><span>Connexions</span><span class="rank-bd-pts" id="rbL">—</span></div>
+        <div class="rank-bd-row"><span>Achats</span><span class="rank-bd-pts" id="rbP">—</span></div>
+        <div class="rank-bd-row"><span>Événements</span><span class="rank-bd-pts" id="rbE">—</span></div>
+      </div>
+    </div>
+
+    <!-- Wishlist -->
+    <div class="compte-card">
+      <span class="compte-card-label">Ma liste de souhaits</span>
+      <div id="wishlist-content">
+        <p class="wishlist-empty">Chargement…</p>
+      </div>
+    </div>
+
+    <!-- Commandes -->
+    <div class="compte-card">
+      <span class="compte-card-label">Commandes</span>
+      <div id="orders-content">
+        <p class="orders-empty">Aucune commande pour le moment.</p>
+      </div>
+    </div>
+
+    <div class="compte-actions">
+      <a href="boutique.html" class="btn-compte-primary">Explorer la boutique</a>
+      <button class="btn-signout" onclick="signOut()">Se déconnecter</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-content reveal">
+      <div class="footer-logo">NYAMA</div>
+      <p>SOBRIÉTÉ • FIERTÉ • HÉRITAGE</p>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NYAMA - Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <div id="cart-drawer" class="hidden" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script src="nav.js"></script>
+
+  <script>
+    const PRODUCTS = {
+      'ordures-kimono':  { name: 'Le Kimono "Tyémantyé"',   price: '245,00 €', href: 'product.html?id=kimono' },
+      'ordures-jean':    { name: 'Le Jean ORdures',          price: '185,00 €', href: 'product.html?id=jean' },
+      'ordures-chemise': { name: 'La Chemise ORdures',       price: '155,00 €', href: 'product.html?id=chemise' },
+      'ordures-robe':    { name: 'La Robe ORdures',          price: '215,00 €', href: 'product.html?id=robe' },
+      'ordures-cargo':   { name: 'Le Cargo ORdures',         price: '195,00 €', href: 'product.html?id=cargo' },
+      'ordures-totbag':  { name: 'Le Totbag ORdures',        price: '65,00 €',  href: 'product.html?id=totbag' },
+      'timbre-congo':    { name: 'Tee-shirt Timbre Congo',   price: '35,00 €',  href: 'boutique.html#timbres' },
+      'timbre-guinee':   { name: 'Tee-shirt Timbre Guinée',  price: '35,00 €',  href: 'boutique.html#timbres' },
+      'timbre-tunisie':  { name: 'Tee-shirt Timbre Tunisie', price: '35,00 €',  href: 'boutique.html#timbres' },
+      'timbre-togo':     { name: 'Tee-shirt Timbre Togo',    price: '35,00 €',  href: 'boutique.html#timbres' },
+    };
+
+    const WISHLIST_KEY = 'nyama_wishlist';
+
+    function getWishlist() {
+      try { return JSON.parse(localStorage.getItem(WISHLIST_KEY) || '[]'); } catch { return []; }
+    }
+
+    function removeFromWishlist(id) {
+      const wl = getWishlist().filter(pid => pid !== id);
+      localStorage.setItem(WISHLIST_KEY, JSON.stringify(wl));
+      renderWishlist();
+    }
+
+    function renderWishlist() {
+      const wl = getWishlist();
+      const container = document.getElementById('wishlist-content');
+      if (!wl.length) {
+        container.innerHTML = '<p class="wishlist-empty">Aucun article sauvegardé. <a href="boutique.html" style="color:#C18553">Découvrir la boutique →</a></p>';
+        return;
+      }
+      const grid = document.createElement('div');
+      grid.className = 'wishlist-grid';
+      wl.forEach(pid => {
+        const p = PRODUCTS[pid] || { name: pid, price: '', href: 'boutique.html' };
+        const item = document.createElement('div');
+        item.className = 'wishlist-item';
+        item.innerHTML = `
+          <button class="wishlist-remove" onclick="removeFromWishlist('${pid}')" aria-label="Retirer">✕</button>
+          <span class="wishlist-item-name">${p.name}</span>
+          <span class="wishlist-item-price">${p.price}</span>
+          <a href="${p.href}">Voir la pièce →</a>`;
+        grid.appendChild(item);
+      });
+      container.innerHTML = '';
+      container.appendChild(grid);
+    }
+
+    (async () => {
+      const session = await requireAuth();
+      if (!session) return;
+      document.getElementById('userEmail').textContent = session.user.email;
+      initNavAuth();
+      renderWishlist();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYAMA | Notre Présence — Événements & Salons</title>
+    <meta name="description" content="Retrouvez NYAMA dans les salons, soirées et événements culturels. Découvrez nos participations et la communauté qui porte la marque.">
+    <meta property="og:title" content="NYAMA | Notre Présence">
+    <meta property="og:description" content="Salons, soirées, vidéos — NYAMA en mouvement.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ── HERO ── */
+        .presence-hero {
+            margin-top: 80px;
+            padding: 6rem 48px 4rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(193,133,83,.15);
+        }
+        .presence-hero .subtitle {
+            font-size: .7rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: #C18553;
+            display: block;
+            margin-bottom: 1rem;
+        }
+        .presence-hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 400;
+            letter-spacing: .06em;
+            color: #F5EAD4;
+            margin-bottom: 1.2rem;
+        }
+        .presence-hero p {
+            font-size: .9rem;
+            color: rgba(245,234,212,.55);
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.9;
+        }
+
+        /* ── FILTRES ── */
+        .presence-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1.8rem 48px;
+            border-bottom: 1px solid rgba(193,133,83,.1);
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: .5rem 1.4rem;
+            background: transparent;
+            border: 1px solid rgba(193,133,83,.25);
+            color: rgba(245,234,212,.45);
+            font-family: 'Alata', sans-serif;
+            font-size: .62rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .2s, border-color .2s, color .2s;
+        }
+        .filter-btn:hover { border-color: #C18553; color: rgba(245,234,212,.8); }
+        .filter-btn.active { background: #C18553; border-color: #C18553; color: #231713; }
+
+        /* ── SECTION COMMUNE ── */
+        .presence-section {
+            padding: 6rem 48px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-header {
+            margin-bottom: 4rem;
+        }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: .8rem;
+            font-size: .65rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: #C18553;
+            margin-bottom: .9rem;
+        }
+        .section-label::after {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 1px;
+            background: #C18553;
+        }
+        .section-header h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.8rem, 3.5vw, 3rem);
+            font-weight: 400;
+            letter-spacing: .04em;
+            color: #F5EAD4;
+            margin-bottom: .7rem;
+        }
+        .section-header h2 em { font-style: italic; color: #C18553; }
+        .section-header p {
+            font-size: .88rem;
+            color: rgba(245,234,212,.5);
+            max-width: 560px;
+            line-height: 1.85;
+        }
+        .section-divider {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            height: 1px;
+            background: rgba(193,133,83,.15);
+        }
+
+        /* ── EVENT CARD (salons) ── */
+        .events-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+        }
+        .event-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .event-item.reverse { direction: rtl; }
+        .event-item.reverse > * { direction: ltr; }
+
+        .event-img-block {
+            position: relative;
+            overflow: hidden;
+        }
+        .event-img-main {
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+        .event-img-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform .6s cubic-bezier(.25,.46,.45,.94);
+        }
+        .event-img-main:hover img { transform: scale(1.04); }
+
+        .event-img-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4px;
+            margin-top: 4px;
+        }
+        .event-img-grid img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            display: block;
+            transition: transform .5s ease;
+        }
+        .event-img-grid img:hover { transform: scale(1.03); }
+
+        .event-info {
+            padding: 1rem 0;
+        }
+        .event-tag {
+            display: inline-block;
+            font-size: .6rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: #231713;
+            background: #C18553;
+            padding: .3rem .8rem;
+            margin-bottom: 1.2rem;
+        }
+        .event-info h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            font-weight: 400;
+            letter-spacing: .04em;
+            color: #F5EAD4;
+            margin-bottom: .5rem;
+        }
+        .event-meta {
+            font-size: .68rem;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: rgba(245,234,212,.35);
+            margin-bottom: 1.5rem;
+        }
+        .event-divider {
+            width: 30px;
+            height: 1px;
+            background: #C18553;
+            margin-bottom: 1.5rem;
+        }
+        .event-info p {
+            font-size: .9rem;
+            color: rgba(245,234,212,.7);
+            line-height: 1.9;
+        }
+        .event-info p + p { margin-top: 1rem; }
+
+        /* ── GRILLE SOIRÉES ── */
+        .soirees-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+        }
+        .soiree-cell {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+        }
+        .soiree-cell.wide {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+        .soiree-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform .6s cubic-bezier(.25,.46,.45,.94);
+        }
+        .soiree-cell:hover img { transform: scale(1.05); }
+        .soiree-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1.5rem 1.2rem .8rem;
+            background: linear-gradient(to top, rgba(35,23,19,.9) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+        .soiree-cell:hover .soiree-overlay { opacity: 1; }
+        .soiree-overlay span {
+            font-size: .6rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: #C18553;
+        }
+
+        /* ── SECTION VIDÉOS ── */
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .video-card {
+            background: #1a100d;
+            border: 1px solid rgba(193,133,83,.12);
+        }
+        .video-placeholder {
+            aspect-ratio: 16/9;
+            background: #2D1300;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .video-placeholder img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: .35;
+        }
+        .video-play-icon {
+            width: 52px;
+            height: 52px;
+            border: 1.5px solid rgba(193,133,83,.6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+            transition: border-color .2s, background .2s;
+        }
+        .video-card:hover .video-play-icon {
+            border-color: #C18553;
+            background: rgba(193,133,83,.15);
+        }
+        .video-play-icon::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-left: 14px solid #C18553;
+            margin-left: 3px;
+        }
+        .video-coming {
+            font-size: .6rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: rgba(193,133,83,.6);
+            position: relative;
+            z-index: 1;
+        }
+        .video-card-info {
+            padding: 1.2rem 1.4rem 1.6rem;
+        }
+        .video-card-info .video-tag {
+            font-size: .58rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: rgba(245,234,212,.3);
+            display: block;
+            margin-bottom: .5rem;
+        }
+        .video-card-info h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 400;
+            color: #F5EAD4;
+            margin-bottom: .4rem;
+        }
+        .video-card-info p {
+            font-size: .78rem;
+            color: rgba(245,234,212,.4);
+            line-height: 1.7;
+        }
+
+        /* ── GALERIE COMPLÈTE ── */
+        .full-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3px;
+        }
+        .gallery-item {
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: zoom-in;
+        }
+        .gallery-item.tall { grid-row: span 2; aspect-ratio: auto; }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+            transition: transform .6s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* ── LIGHTBOX ── */
+        .lightbox {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,.95);
+            z-index: 999; display: none;
+            align-items: center; justify-content: center;
+            cursor: zoom-out;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 92vw; max-height: 92vh; object-fit: contain; }
+        .lightbox-close {
+            position: absolute; top: 1.5rem; right: 2rem;
+            font-size: 2rem; color: rgba(245,234,212,.4);
+            cursor: pointer; background: none; border: none; line-height: 1;
+        }
+        .lightbox-close:hover { color: #F5EAD4; }
+
+        /* ── REVEAL ── */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.active { opacity: 1; transform: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .videos-grid { grid-template-columns: repeat(2, 1fr); }
+            .full-gallery-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .event-item, .event-item.reverse { grid-template-columns: 1fr; direction: ltr; gap: 2.5rem; }
+            .soirees-grid { grid-template-columns: repeat(2, 1fr); }
+            .soiree-cell.wide { grid-column: span 2; }
+            .presence-section { padding: 4rem 24px; }
+            .presence-hero { padding: 4rem 24px 3rem; }
+        }
+        @media (max-width: 600px) {
+            .soirees-grid { grid-template-columns: 1fr; }
+            .soiree-cell.wide { grid-column: span 1; aspect-ratio: 3/4; }
+            .videos-grid { grid-template-columns: 1fr; }
+            .full-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.tall { grid-row: span 1; aspect-ratio: 3/4; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="book.html" class="hover-underline">L'Univers</a>
+            <a href="presence.html" class="hover-underline active">Notre Présence</a>
+            <a href="contact.html" class="hover-underline">Nous Contacter</a>
+            <a href="boutique.html" class="hover-underline">Boutique</a>
+        </div>
+        <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">NYAMA</a></div>
+        <div class="nav-access">
+            <div class="nav-auth" id="navAuth"></div>
+            <a href="boutique.html" class="cart-trigger">Panier (0)</a>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <div class="presence-hero reveal active">
+        <span class="subtitle">2024 — 2025</span>
+        <h1>Notre Présence</h1>
+        <p>Des salons aux soirées, des stands aux dancefloors — NYAMA s'ancre dans les territoires où la culture se crée.</p>
+    </div>
+
+    <!-- ── FILTRES ── -->
+    <div class="presence-filters">
+        <button class="filter-btn active" data-filter="all">Tout voir</button>
+        <button class="filter-btn" data-filter="salons">Salons & Stands</button>
+        <button class="filter-btn" data-filter="soirees">Soirées & Événements</button>
+        <button class="filter-btn" data-filter="videos">Vidéos</button>
+    </div>
+
+    <!-- ════════════════════════════════════════
+         SALONS & STANDS
+    ════════════════════════════════════════ -->
+    <section class="presence-section" id="salons">
+        <div class="section-header reveal">
+            <span class="section-label">Salons & Stands</span>
+            <h2>Sur le terrain,<br><em>au contact</em></h2>
+            <p>NYAMA sort de l'écran et vient à vous. Des stands où chaque pièce peut être touchée, portée, vécue.</p>
+        </div>
+
+        <div class="events-list">
+
+            <!-- Événement 1 -->
+            <div class="event-item reveal">
+                <div class="event-img-block">
+                    <div class="event-img-main">
+                        <img src="assets/Tezza-0703.jpg" alt="Salon NYAMA" loading="lazy">
+                    </div>
+                    <div class="event-img-grid">
+                        <img src="assets/Tezza-5295.jpg" alt="Stand NYAMA" loading="lazy">
+                        <img src="assets/Tezza-5307.jpg" alt="Stand NYAMA" loading="lazy">
+                    </div>
+                </div>
+                <div class="event-info">
+                    <span class="event-tag">Salon Mode</span>
+                    <h3>La Collection ORdures<br>en direct</h3>
+                    <p class="event-meta">Conakry / Paris — 2024</p>
+                    <div class="event-divider"></div>
+                    <p>Première présentation publique de la capsule ORdures. Un stand, six pièces numérotées, et des rencontres qui ont tout changé.</p>
+                    <p>Chaque visiteur pouvait toucher le denim reconstruit, sentir le lépi, comprendre par la matière ce que les mots ne suffisent pas à transmettre.</p>
+                </div>
+            </div>
+
+            <!-- Événement 2 -->
+            <div class="event-item reverse reveal">
+                <div class="event-img-block">
+                    <div class="event-img-main">
+                        <img src="assets/Tezza-7337.jpg" alt="Marché créateurs NYAMA" loading="lazy">
+                    </div>
+                    <div class="event-img-grid">
+                        <img src="assets/Tezza-7987.jpg" alt="NYAMA présence" loading="lazy">
+                        <img src="assets/Tezza-3904.jpg" alt="NYAMA présence" loading="lazy">
+                    </div>
+                </div>
+                <div class="event-info">
+                    <span class="event-tag">Marché Créateurs</span>
+                    <h3>Les Timbres<br>à portée de mains</h3>
+                    <p class="event-meta">Paris — 2025</p>
+                    <div class="event-divider"></div>
+                    <p>Les tee-shirts Timbres présentés pour la première fois côte à côte — Congo, Guinée, Tunisie, Togo. Quatre territoires, un seul stand.</p>
+                    <p>Des conversations sur l'identité, sur ce que signifie porter son origine. Des échanges qu'on n'attendait pas et qu'on n'oubliera pas.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ════════════════════════════════════════
+         SOIRÉES & ÉVÉNEMENTS
+    ════════════════════════════════════════ -->
+    <section class="presence-section" id="soirees">
+        <div class="section-header reveal">
+            <span class="section-label">Soirées & Événements</span>
+            <h2>NYAMA dans<br><em>la nuit</em></h2>
+            <p>Des DJs qui portent nos tee-shirts, des corps qui dansent — la marque prend vie au-delà du tissu.</p>
+        </div>
+
+        <div class="soirees-grid">
+            <div class="soiree-cell wide reveal" onclick="openLightbox('assets/Tezza-6672.jpg')">
+                <img src="assets/Tezza-6672.jpg" alt="Soirée NYAMA" loading="lazy">
+                <div class="soiree-overlay"><span>Soirée · 2024</span></div>
+            </div>
+            <div class="soiree-cell reveal" onclick="openLightbox('assets/Tezza-0440.jpg')">
+                <img src="assets/Tezza-0440.jpg" alt="NYAMA événement" loading="lazy">
+                <div class="soiree-overlay"><span>Activation marque</span></div>
+            </div>
+            <div class="soiree-cell reveal" onclick="openLightbox('assets/Tezza-0473.jpg')">
+                <img src="assets/Tezza-0473.jpg" alt="NYAMA soirée" loading="lazy">
+                <div class="soiree-overlay"><span>DJ · Timbre Congo</span></div>
+            </div>
+            <div class="soiree-cell reveal" onclick="openLightbox('assets/Tezza-0676.jpg')">
+                <img src="assets/Tezza-0676.jpg" alt="NYAMA présence" loading="lazy">
+                <div class="soiree-overlay"><span>Événement culturel</span></div>
+            </div>
+            <div class="soiree-cell wide reveal" onclick="openLightbox('assets/Tezza-8584.jpg')">
+                <img src="assets/Tezza-8584.jpg" alt="NYAMA soirée" loading="lazy">
+                <div class="soiree-overlay"><span>Soirée · 2025</span></div>
+            </div>
+            <div class="soiree-cell reveal" onclick="openLightbox('assets/Tezza-8023.jpg')">
+                <img src="assets/Tezza-8023.jpg" alt="NYAMA totbag" loading="lazy">
+                <div class="soiree-overlay"><span>Totbag · symbole fu</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ════════════════════════════════════════
+         VIDÉOS
+    ════════════════════════════════════════ -->
+    <section class="presence-section" id="videos">
+        <div class="section-header reveal">
+            <span class="section-label">Vidéos</span>
+            <h2>En <em>mouvement</em></h2>
+            <p>Chorégraphies, instants de vie, portraits en mouvement — le tissu qui danse.</p>
+        </div>
+
+        <div class="videos-grid">
+
+            <div class="video-card reveal">
+                <div class="video-placeholder">
+                    <img src="assets/Tezza-0703.jpg" alt="" loading="lazy">
+                    <div class="video-play-icon"></div>
+                    <span class="video-coming">Bientôt disponible</span>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-tag">Danse · Kimono</span>
+                    <h4>Le Kimono en mouvement</h4>
+                    <p>Le kimono "Tyémantyé" porté par une danseuse — une chorégraphie née de la pièce elle-même.</p>
+                </div>
+            </div>
+
+            <div class="video-card reveal">
+                <div class="video-placeholder">
+                    <img src="assets/Tezza-6672.jpg" alt="" loading="lazy">
+                    <div class="video-play-icon"></div>
+                    <span class="video-coming">Bientôt disponible</span>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-tag">Soirée · Timbres</span>
+                    <h4>La nuit avec les Timbres</h4>
+                    <p>Une soirée, un DJ, un tee-shirt Timbre — captée dans l'instant par une caméra qui ne ment pas.</p>
+                </div>
+            </div>
+
+            <div class="video-card reveal">
+                <div class="video-placeholder">
+                    <img src="assets/kim-volant.jpg" alt="" loading="lazy">
+                    <div class="video-play-icon"></div>
+                    <span class="video-coming">Bientôt disponible</span>
+                </div>
+                <div class="video-card-info">
+                    <span class="video-tag">Danse · ORdures</span>
+                    <h4>ORdures en vol</h4>
+                    <p>La capsule ORdures interprétée en danse — quand le vêtement devient langage du corps.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- ════════════════════════════════════════
+         GALERIE COMPLÈTE
+    ════════════════════════════════════════ -->
+    <section class="presence-section" id="galerie">
+        <div class="section-header reveal">
+            <span class="section-label">Galerie</span>
+            <h2>Tous les <em>instants</em></h2>
+        </div>
+
+        <div class="full-gallery-grid">
+            <div class="gallery-item tall reveal" onclick="openLightbox('assets/IMG_5279.jpg')">
+                <img src="assets/IMG_5279.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/IMG_5278.jpg')">
+                <img src="assets/IMG_5278.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/IMG_5280.jpg')">
+                <img src="assets/IMG_5280.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/Tezza-3904.jpg')">
+                <img src="assets/Tezza-3904.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/IMG_5276.jpg')">
+                <img src="assets/IMG_5276.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item tall reveal" onclick="openLightbox('assets/Tezza-6672.jpg')">
+                <img src="assets/Tezza-6672.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/IMG_5277.jpg')">
+                <img src="assets/IMG_5277.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/Tezza-5295.jpg')">
+                <img src="assets/Tezza-5295.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/IMG_5275.jpg')">
+                <img src="assets/IMG_5275.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/Tezza-5307.jpg')">
+                <img src="assets/Tezza-5307.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/IMG_5274.jpg')">
+                <img src="assets/IMG_5274.jpg" alt="" loading="lazy">
+            </div>
+            <div class="gallery-item reveal" onclick="openLightbox('assets/Tezza-7337.jpg')">
+                <img src="assets/Tezza-7337.jpg" alt="" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content reveal">
+            <div class="footer-logo">NYAMA</div>
+            <p>SOBRIÉTÉ • FIERTÉ • HÉRITAGE</p>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/nyama.paris" target="_blank" rel="noopener" aria-label="Instagram NYAMA">Instagram</a>
+                <a href="book.html" aria-label="L'Univers">L'Univers</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NYAMA - Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img id="lightbox-img" src="" alt="">
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="auth.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script src="nav.js"></script>
+
+    <script>
+        initNavAuth();
+
+        // Reveal au scroll
+        const revealAll = () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', revealAll);
+        window.addEventListener('load', revealAll);
+
+        // Filtres
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                const filter = this.dataset.filter;
+                const salons  = document.getElementById('salons');
+                const soirees = document.getElementById('soirees');
+                const videos  = document.getElementById('videos');
+                const galerie = document.getElementById('galerie');
+                const dividers = document.querySelectorAll('.section-divider');
+
+                if (filter === 'all') {
+                    [salons, soirees, videos, galerie].forEach(s => s.style.display = '');
+                    dividers.forEach(d => d.style.display = '');
+                } else {
+                    salons.style.display  = filter === 'salons'  ? '' : 'none';
+                    soirees.style.display = filter === 'soirees' ? '' : 'none';
+                    videos.style.display  = filter === 'videos'  ? '' : 'none';
+                    galerie.style.display = 'none';
+                    dividers.forEach(d => d.style.display = 'none');
+                }
+            });
+        });
+
+        // Lightbox
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.add('open');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('open');
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+    </script>
+</body>
+</html>

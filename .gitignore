@@ -1,0 +1,17 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Environnement
+.env
+.env.local
+*.env
+
+# Dépendances
+node_modules/
+
+# Archives (anciennes versions, non publiées)
+archives/
+
+# Logs
+*.log

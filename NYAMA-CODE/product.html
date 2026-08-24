@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYAMA — Pièce ORdures</title>
+  <meta name="description" content="Pièces ORdures NYAMA — denim upcyclé & lépi guinéen. Éditions limitées, numérotées, assemblées à la main à Conakry.">
+  <meta property="og:title" content="NYAMA — Pièces ORdures">
+  <meta property="og:description" content="Éditions limitées. Chaque couture porte une mémoire.">
+  <meta property="og:type" content="product">
+  <meta name="robots" content="index, follow">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --noir:       #231713;
+      --creme:      #F5EAD4;
+      --or:         #C18553;
+      --brun:       #5E3023;
+      --brun-fonce: #2D1300;
+      --gris:       rgba(193,133,83,.15);
+      --ff-titre: 'Playfair Display', Georgia, serif;
+      --ff-body:  'Alata', sans-serif;
+    }
+
+    body {
+      background: var(--noir);
+      color: var(--creme);
+      font-family: var(--ff-body);
+      font-size: 15px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .subtitle {
+      font-size: .72rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--or);
+      display: block;
+      margin-bottom: .8rem;
+    }
+
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── HERO SPLIT ── */
+    .product-hero {
+      display: grid;
+      grid-template-columns: 55% 45%;
+      min-height: 100vh;
+      padding-top: 72px;
+    }
+
+    .product-images {
+      position: relative;
+      overflow: hidden;
+      background: var(--brun-fonce);
+    }
+
+    .product-img-main {
+      width: 100%;
+      height: 100%;
+    }
+    .product-img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      cursor: zoom-in;
+      transition: transform .6s ease;
+    }
+    .product-img-main img:hover { transform: scale(1.03); }
+
+    .product-img-thumbs {
+      display: flex;
+      gap: 6px;
+      padding: 10px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(35,23,19,.85) 0%, transparent 100%);
+    }
+    .product-img-thumbs img {
+      width: 60px;
+      height: 80px;
+      object-fit: cover;
+      object-position: center top;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color .2s, opacity .2s;
+      opacity: .65;
+    }
+    .product-img-thumbs img:hover,
+    .product-img-thumbs img.active { border-color: var(--or); opacity: 1; }
+
+    /* ── SIDEBAR ── */
+    .product-sidebar {
+      padding: 5rem 4rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 1px solid var(--gris);
+      position: sticky;
+      top: 72px;
+      height: calc(100vh - 72px);
+      overflow-y: auto;
+    }
+    .product-sidebar::-webkit-scrollbar { width: 0; }
+
+    .prod-badge {
+      font-size: .65rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(193,133,83,.6);
+      display: block;
+      margin-bottom: .5rem;
+    }
+
+    .prod-title {
+      font-family: var(--ff-titre);
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 400;
+      letter-spacing: .03em;
+      line-height: 1.15;
+      margin-bottom: .6rem;
+    }
+
+    .prod-origin {
+      font-size: .78rem;
+      color: rgba(245,234,212,.45);
+      letter-spacing: .1em;
+      margin-bottom: 2rem;
+    }
+
+    .prod-divider {
+      width: 36px;
+      height: 1px;
+      background: var(--or);
+      margin-bottom: 2rem;
+    }
+
+    .prod-desc {
+      font-size: .92rem;
+      color: rgba(245,234,212,.8);
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+
+    .prod-specs {
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      margin-bottom: 2.5rem;
+      padding: 1.4rem;
+      border: 1px solid var(--gris);
+    }
+    .prod-spec {
+      display: flex;
+      gap: 1rem;
+      font-size: .78rem;
+    }
+    .prod-spec-label {
+      color: var(--or);
+      min-width: 90px;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      font-size: .68rem;
+    }
+    .prod-spec-value { color: rgba(245,234,212,.7); }
+
+    .prod-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+    .prod-price {
+      font-family: var(--ff-titre);
+      font-size: 2rem;
+      color: var(--creme);
+    }
+    .prod-edition {
+      font-size: .68rem;
+      letter-spacing: .15em;
+      color: var(--or);
+      text-transform: uppercase;
+    }
+
+    .btn-acquérir-lg {
+      padding: 1rem 2.5rem;
+      background: var(--or);
+      color: var(--noir);
+      border: none;
+      font-family: var(--ff-body);
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+      width: 100%;
+      margin-bottom: .8rem;
+    }
+    .btn-acquérir-lg:hover { background: var(--creme); }
+
+    .btn-wishlist {
+      width: 100%;
+      padding: .8rem;
+      background: transparent;
+      border: 1px solid var(--gris);
+      color: rgba(245,234,212,.4);
+      font-family: var(--ff-body);
+      font-size: .7rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .btn-wishlist:hover { border-color: var(--or); color: var(--or); }
+    .btn-wishlist.saved { border-color: var(--or); color: var(--or); }
+
+    /* ── PARTAGE SOCIAL ── */
+    .share-row {
+      display: flex; align-items: center; gap: .8rem; margin-top: 1rem;
+    }
+    .share-label {
+      font-size: .6rem; letter-spacing: .18em; text-transform: uppercase;
+      color: rgba(245,234,212,.3);
+    }
+    .share-btn {
+      background: none; border: none; cursor: pointer; padding: .3rem;
+      color: rgba(245,234,212,.3); font-size: .72rem; letter-spacing: .12em;
+      text-transform: uppercase; font-family: var(--ff-body);
+      transition: color .2s; text-decoration: none; display: inline-block;
+    }
+    .share-btn:hover { color: var(--or); }
+
+    /* ── SÉLECTEUR TAILLE ── */
+    .size-selector {
+      margin-bottom: 1.5rem;
+    }
+    .size-selector-label {
+      font-size: .68rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--or);
+      display: block;
+      margin-bottom: .7rem;
+    }
+    .size-options {
+      display: flex;
+      gap: .45rem;
+      flex-wrap: wrap;
+    }
+    .size-btn {
+      padding: .5rem .9rem;
+      border: 1px solid rgba(193,133,83,.25);
+      background: transparent;
+      color: rgba(245,234,212,.5);
+      font-family: var(--ff-body);
+      font-size: .7rem;
+      letter-spacing: .1em;
+      cursor: pointer;
+      transition: all .2s;
+      min-width: 42px;
+      text-align: center;
+    }
+    .size-btn:hover { border-color: var(--or); color: rgba(245,234,212,.9); }
+    .size-btn.selected { border-color: var(--or); color: var(--or); background: rgba(193,133,83,.1); }
+    .size-required-msg {
+      font-size: .68rem;
+      color: #e05555;
+      letter-spacing: .1em;
+      display: none;
+      margin-top: .4rem;
+    }
+    .size-required-msg.visible { display: block; }
+
+    /* ── STORY ── */
+    .product-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 70vh;
+    }
+    .story-text-col {
+      padding: 7rem 6rem 7rem 7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--brun-fonce);
+    }
+    .story-text-col h2 {
+      font-family: var(--ff-titre);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 400;
+      letter-spacing: .04em;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .story-text-col p {
+      font-size: .92rem;
+      color: rgba(245,234,212,.75);
+      line-height: 1.95;
+    }
+    .story-text-col p + p { margin-top: 1.2rem; }
+    .story-divider { width: 36px; height: 1px; background: var(--or); margin: 1.8rem 0; }
+
+    .story-image-col {
+      position: relative;
+      overflow: hidden;
+    }
+    .story-image-col img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .story-image-col .story-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1.5rem 2rem;
+      background: linear-gradient(to top, rgba(35,23,19,.9) 0%, transparent 100%);
+      font-size: .68rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: rgba(245,234,212,.4);
+    }
+
+    /* ── CITATION ── */
+    .product-citation {
+      padding: 6rem 48px;
+      text-align: center;
+      border-top: 1px solid var(--gris);
+      border-bottom: 1px solid var(--gris);
+    }
+    .product-citation blockquote {
+      font-family: var(--ff-titre);
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.5vw, 2rem);
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.5;
+      color: var(--creme);
+    }
+    .product-citation cite {
+      display: block;
+      margin-top: 1.5rem;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      font-style: normal;
+      color: var(--or);
+    }
+
+    /* ── FABRICATION ── */
+    .product-fabrication {
+      padding: 7rem 0;
+      border-bottom: 1px solid var(--gris);
+    }
+    .fab-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .fab-title-col h2 {
+      font-family: var(--ff-titre);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 400;
+      letter-spacing: .04em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .fab-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .fab-step {
+      display: grid;
+      grid-template-columns: 2rem 1fr;
+      gap: 1.2rem;
+    }
+    .fab-step-num {
+      font-family: var(--ff-titre);
+      font-size: 1.4rem;
+      color: rgba(193,133,83,.35);
+      line-height: 1;
+      padding-top: .2rem;
+    }
+    .fab-step h4 {
+      font-family: var(--ff-titre);
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--creme);
+      margin-bottom: .4rem;
+    }
+    .fab-step p {
+      font-size: .85rem;
+      color: rgba(245,234,212,.55);
+      line-height: 1.8;
+    }
+
+    /* ── GALLERY ── */
+    .product-gallery { padding: 3px 0 0; }
+    .product-gallery-header {
+      padding: 5rem 48px 3rem;
+      display: flex;
+      align-items: baseline;
+      gap: 2rem;
+    }
+    .product-gallery-header h2 {
+      font-family: var(--ff-titre);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 400;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+    }
+    .gallery-cell {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 2/3;
+      cursor: zoom-in;
+    }
+    .gallery-cell.wide { grid-column: span 2; aspect-ratio: 16/9; }
+    .gallery-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      transition: transform .6s ease;
+    }
+    .gallery-cell:hover img { transform: scale(1.04); }
+
+    /* ── CTA BAS ── */
+    .product-cta-bottom {
+      padding: 6rem 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--gris);
+    }
+    .back-link {
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(245,234,212,.35);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .back-link:hover { color: var(--or); }
+    .cta-right {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .cta-price {
+      font-family: var(--ff-titre);
+      font-size: 1.6rem;
+      color: var(--creme);
+    }
+    .btn-cta-large {
+      padding: 1rem 3rem;
+      background: var(--or);
+      color: var(--noir);
+      border: none;
+      font-family: var(--ff-body);
+      font-size: .75rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    .btn-cta-large:hover { background: var(--creme); }
+
+    /* ── ZOOM LIGHTBOX ── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.95);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 92vh;
+      object-fit: contain;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      font-size: 2rem;
+      color: rgba(245,234,212,.4);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+    .lightbox-close:hover { color: var(--creme); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .product-hero { grid-template-columns: 1fr; min-height: auto; }
+      .product-images { height: 70vw; min-height: 360px; }
+      .product-sidebar { position: static; height: auto; padding: 3rem 24px; border-left: none; border-top: 1px solid var(--gris); }
+      .product-story { grid-template-columns: 1fr; }
+      .story-image-col { min-height: 60vw; }
+      .story-text-col { padding: 4rem 24px; }
+      .fab-inner { grid-template-columns: 1fr; gap: 3rem; padding: 0 24px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-cell.wide { grid-column: span 2; }
+      .product-cta-bottom { flex-direction: column; gap: 2rem; align-items: flex-start; }
+      .product-gallery-header, .product-citation, .product-fabrication { padding-left: 24px; padding-right: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="book.html" class="hover-underline">L'Univers</a>
+      <a href="presence.html" class="hover-underline">Notre Présence</a>
+      <a href="contact.html" class="hover-underline">Nous Contacter</a>
+      <a href="boutique.html" class="hover-underline active">Boutique</a>
+    </div>
+    <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">NYAMA</a></div>
+    <div class="nav-access">
+      <div class="nav-auth" id="navAuth"></div>
+      <a href="#" class="cart-trigger">Panier (0)</a>
+    </div>
+  </nav>
+
+  <div id="product-root"></div>
+
+  <footer>
+    <div class="footer-content reveal">
+      <div class="footer-logo">NYAMA</div>
+      <p>SOBRIÉTÉ • FIERTÉ • HÉRITAGE</p>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/nyama.paris" target="_blank" rel="noopener" aria-label="Instagram NYAMA">Instagram</a>
+        <a href="book.html" aria-label="Dossier de presse">Archives</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NYAMA - Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="auth.js"></script>
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="nav.js"></script>
+
+  <script>
+    const PRODUCTS = {
+
+
+      kimono: {
+        badge:    'Pièce 01 · Capsule ORdures',
+        title:    'Le Kimono "Tyémantyé"',
+        origin:   'Conakry, Guinée — Color Club · 2024',
+        desc:     'Pièce signature de la capsule ORdures, le kimono NYAMA naît d\'un paradoxe fondateur : faire du beau avec ce que le monde a rejeté. Chaque couture est un geste de résistance, chaque cauri une prière silencieuse.',
+        specs: [
+          { label: 'Matières',  value: 'Denim upcyclé · Lépi guinéen indigo · Cauris naturels' },
+          { label: 'Origine',   value: 'Marchés de Madina, Conakry' },
+          { label: 'Atelier',   value: 'Color Club, Conakry — 16h par pièce' },
+          { label: 'Édition',   value: 'Numérotée & limitée' },
+          { label: 'Coupe',     value: 'Unisexe, ample' },
+        ],
+        price: '245,00 €',
+        edition: 'Pièce numérotée',
+        productId: 'ordures-kimono',
+        hero:  'assets/IMG_5247.jpg',
+        gallery: [
+          { src: 'assets/IMG_5246.jpg' },
+          { src: 'assets/kim-volant.jpg' },
+          { src: 'assets/kim-assis.jpg' },
+          { src: 'assets/Tezza-8584.jpg', wide: true },
+          { src: 'assets/IMG_5248.jpg' },
+          { src: 'assets/IMG_5249.jpg' },
+        ],
+        storySubtitle: 'La Genèse',
+        storyTitle:    'Du déchet à la renaissance',
+        storyImg:      'assets/Tezza-8584.jpg',
+        storyCaption:  'Atelier Color Club · Conakry',
+        storyText: [
+          'L\'Afrique, premier exportateur de coton brut au monde, est devenue la principale destination des déchets vestimentaires mondiaux. C\'est de ce paradoxe que naît le kimono NYAMA.',
+          'Fidèle à son nom « déchet », que nous transformons en symbole de renaissance, il réinvente ce que le monde avait rejeté. Symbole d\'élégance japonaise et de résilience africaine, il est une pièce robuste, noble et efficace.',
+          'Au marché de Madina, à Conakry, nous avons sélectionné le denim brut pour lui offrir une seconde vie. Il rencontre le lépi guinéen, tissé artisanalement et teinté à l\'indigo naturel — patrimoine vivant et symbole de dignité.',
+        ],
+        quote: '« Le kimono NYAMA n\'est pas un simple vêtement : il est un statement, une armure symbolique. Sa coupe ample et unisexe célèbre la liberté et transcende les genres. »',
+        steps: [
+          { title: 'Sélection', text: 'Chaque pièce de denim est choisie à la main dans les friperies du marché de Madina, Conakry.' },
+          { title: 'Lépi & Indigo', text: 'Le lépi guinéen est tissé artisanalement puis teinté à l\'indigo naturel dans les ateliers locaux.' },
+          { title: 'Assemblage', text: '16 heures de travail par kimono au Color Club. Patronage minutieux, couture d\'orfèvre.' },
+          { title: 'Finitions', text: 'Deux cauris naturels cousus à la main sur les poches avant. Numérotation et contrôle qualité.' },
+        ],
+      },
+
+      jean: {
+        badge:    'Pièce 02 · Capsule ORdures',
+        title:    'Le Jean ORdures',
+        origin:   'Marché de Madina, Conakry · 2024',
+        desc:     'Déconstruit et reconstruit à la main au marché de Madina, le Jean ORdures porte les traces de son passage. Chaque effilochage est voulu, chaque couture visible raconte un itinéraire — du rejet à la renaissance.',
+        specs: [
+          { label: 'Matières',  value: 'Denim upcyclé reconstruit · Renforts lépi' },
+          { label: 'Origine',   value: 'Marché de Madina, Conakry' },
+          { label: 'Atelier',   value: 'Color Club, Conakry' },
+          { label: 'Édition',   value: 'Numérotée & limitée' },
+          { label: 'Coupe',     value: 'Unisexe, straight' },
+        ],
+        price: '185,00 €',
+        edition: 'Pièce numérotée',
+        productId: 'ordures-jean',
+        hero:  'assets/kim-fond-brun.jpg',
+        gallery: [
+          { src: 'assets/kim-fond-jean.jpg' },
+          { src: 'assets/IMG_5250.jpg' },
+          { src: 'assets/IMG_5252.jpg' },
+          { src: 'assets/IMG_5251.jpg', wide: true },
+          { src: 'assets/IMG_5252.jpg' },
+          { src: 'assets/IMG_5269.jpg' },
+        ],
+        storySubtitle: 'La Matière',
+        storyTitle:    'Denim — brut, vivant, reconstruit',
+        storyImg:      'assets/kim-fond-jean.jpg',
+        storyCaption:  'Marché de Madina · Conakry',
+        storyText: [
+          'Le denim n\'a pas de patrie. Il circule du Bangladesh à Dakar, des usines aux marchés de friperie — jusqu\'aux plages de Conakry où s\'entassent les rebuts du monde occidental.',
+          'Nous avons choisi d\'aller là, dans ces marchés, pour trouver la matière première du Jean ORdures. Sélectionné, déconstruit, et reconstruit pièce par pièce à la main.',
+          'Chaque effilochage est voulu. Chaque couture visible est un hommage à la trajectoire du tissu — du rejet à l\'objet d\'art, de l\'anonymat à la pièce numérotée.',
+        ],
+        quote: '« Ce jean a traversé des milliers de kilomètres avant d\'arriver entre vos mains. Il porte cette mémoire — et maintenant, il portera la vôtre. »',
+        steps: [
+          { title: 'Sélection', text: 'Denim de seconde main sélectionné selon la qualité du tissu et la singularité des traces d\'usure.' },
+          { title: 'Déconstruction', text: 'Découpage manuel, isolation des pièces utilisables, tri de la matière.' },
+          { title: 'Reconstruction', text: 'Assemblage à la main. Les coutures restent visibles comme signature du processus.' },
+          { title: 'Renforts', text: 'Ajout de renforts en lépi aux points de tension. Numérotation et contrôle final.' },
+        ],
+      },
+
+      chemise: {
+        badge:    'Pièce 03 · Capsule ORdures',
+        title:    'La Chemise ORdures',
+        origin:   'Conakry, Guinée — Color Club · 2024',
+        desc:     'Coupe oversized inspirée des boubous sahéliens, la Chemise ORdures mêle coton brut et fragments de lépi en patchwork. Une pièce pensée pour traverser le temps et les frontières.',
+        specs: [
+          { label: 'Matières',  value: 'Coton upcyclé · Fragments de lépi patchwork' },
+          { label: 'Origine',   value: 'Conakry, Guinée' },
+          { label: 'Atelier',   value: 'Color Club, Conakry' },
+          { label: 'Édition',   value: 'Numérotée & limitée' },
+          { label: 'Coupe',     value: 'Unisexe, oversized' },
+        ],
+        price: '155,00 €',
+        edition: 'Pièce numérotée',
+        productId: 'ordures-chemise',
+        hero:  'assets/IMG_5223.jpg',
+        gallery: [
+          { src: 'assets/IMG_5222.jpg' },
+          { src: 'assets/IMG_5221.jpg' },
+          { src: 'assets/IMG_5220.jpg', wide: true },
+          { src: 'assets/IMG_5225.jpg' },
+          { src: 'assets/IMG_5226.jpg' },
+          { src: 'assets/IMG_5227.jpg' },
+        ],
+        storySubtitle: 'L\'Inspiration',
+        storyTitle:    'Le boubou réinventé',
+        storyImg:      'assets/IMG_5222.jpg',
+        storyCaption:  'Ateliers Color Club · Conakry',
+        storyText: [
+          'Le boubou est bien plus qu\'un vêtement dans les cultures sahéliennes : c\'est une expression de dignité, de statut et d\'appartenance. Sa coupe ample laisse le corps respirer et s\'affirmer.',
+          'La Chemise ORdures s\'inspire de cette sagesse millénaire. Sa coupe oversized reprend les proportions généreuses du boubou, adaptées à un usage contemporain et universel.',
+          'Les fragments de lépi cousus en patchwork sur le coton brut créent une cartographie textile unique — chaque pièce est différente, chaque assemblage raconte une géographie particulière.',
+        ],
+        quote: '« Porter la Chemise ORdures, c\'est choisir de s\'habiller avec de la mémoire. Chaque fragment de lépi a été tissé par des mains qui connaissent l\'art de la transmission. »',
+        steps: [
+          { title: 'Coton', text: 'Sélection de coton upcyclé selon la densité et la résistance du tissu.' },
+          { title: 'Lépi', text: 'Fragments de lépi récupérés et triés selon les teintes et les motifs pour composer le patchwork.' },
+          { title: 'Assemblage', text: 'Couture à la main des fragments sur la base coton. Chaque pièce est unique.' },
+          { title: 'Coupe', text: 'Patronage oversized inspiré des proportions du boubou. Numérotation finale.' },
+        ],
+      },
+
+      robe: {
+        badge:    'Pièce 04 · Capsule ORdures',
+        title:    'La Robe ORdures',
+        origin:   'Conakry, Guinée — Color Club · 2024',
+        desc:     'Silhouette longue et fluide, la Robe ORdures incarne la grâce de l\'upcycling. Alliance de denim souple et de lépi indigo, fente latérale et finitions cauris — une pièce maîtresse pour celles qui portent leur histoire.',
+        specs: [
+          { label: 'Matières',  value: 'Denim souple upcyclé · Lépi indigo · Cauris' },
+          { label: 'Origine',   value: 'Conakry, Guinée' },
+          { label: 'Atelier',   value: 'Color Club, Conakry' },
+          { label: 'Édition',   value: 'Numérotée & limitée' },
+          { label: 'Coupe',     value: 'Silhouette longue, fente latérale' },
+        ],
+        price: '215,00 €',
+        edition: 'Pièce numérotée',
+        productId: 'ordures-robe',
+        hero:  'assets/IMG_5231.jpg',
+        gallery: [
+          { src: 'assets/IMG_5230.jpg' },
+          { src: 'assets/IMG_5229.jpg' },
+          { src: 'assets/IMG_5232.jpg', wide: true },
+          { src: 'assets/IMG_5228.jpg' },
+          { src: 'assets/IMG_5233.jpg' },
+          { src: 'assets/IMG_5234.jpg' },
+        ],
+        storySubtitle: 'La Silhouette',
+        storyTitle:    'Porter son histoire avec grâce',
+        storyImg:      'assets/IMG_5229.jpg',
+        storyCaption:  'Collection ORdures · 2024',
+        storyText: [
+          'Dans les cultures africaines, la robe longue est un langage. Elle dit l\'appartenance, la fierté, la beauté souveraine de celles qui la portent. La Robe ORdures s\'inscrit dans cette tradition tout en la réinventant.',
+          'Sa silhouette longue et fluide en denim souple épouse le corps sans le contraindre. La fente latérale libère le mouvement, le lépi indigo apporte la couleur et le texte.',
+          'Les cauris cousus sur les finitions sont plus qu\'une décoration : ils sont un signe. Dans les traditions ouest-africaines, le cauri protège, attire la prospérité et célèbre la féminité.',
+        ],
+        quote: '« Une pièce maîtresse pour celles qui portent leur histoire. Longue, fluide, puissante. »',
+        steps: [
+          { title: 'Denim souple', text: 'Sélection spécifique de denim à grammage léger pour garantir le drapé fluide de la silhouette longue.' },
+          { title: 'Lépi indigo', text: 'Bandes de lépi teinté à l\'indigo naturel intégrées aux coutures latérales et à l\'ourlet.' },
+          { title: 'Fente & coupe', text: 'Patronage long avec fente latérale calculée pour la liberté de mouvement.' },
+          { title: 'Cauris', text: 'Finitions à la main avec cauris naturels cousus sur les détails structurants.' },
+        ],
+      },
+
+      cargo: {
+        badge:    'Pièce 05 · Capsule ORdures',
+        title:    'Le Cargo ORdures',
+        origin:   'Conakry, Guinée — Color Club · 2024',
+        desc:     'Taillé pour traverser les frontières, le Cargo ORdures est un pantalon fonctionnel élevé au rang d\'objet culturel. Denim déconstruit, poches plaquées et renforts en lépi aux coutures.',
+        specs: [
+          { label: 'Matières',  value: 'Denim upcyclé · Renforts lépi sur coutures' },
+          { label: 'Origine',   value: 'Marché de Madina & Color Club, Conakry' },
+          { label: 'Atelier',   value: 'Color Club, Conakry' },
+          { label: 'Édition',   value: 'Numérotée & limitée' },
+          { label: 'Coupe',     value: 'Ample, multi-poches' },
+        ],
+        price: '195,00 €',
+        edition: 'Pièce numérotée',
+        productId: 'ordures-cargo',
+        hero:  'assets/IMG_5271.jpg',
+        gallery: [
+          { src: 'assets/IMG_5270.jpg' },
+          { src: 'assets/IMG_5272.jpg' },
+          { src: 'assets/IMG_5273.jpg', wide: true },
+          { src: 'assets/IMG_5269.jpg' },
+          { src: 'assets/IMG_5274.jpg' },
+          { src: 'assets/IMG_5275.jpg' },
+        ],
+        storySubtitle: 'La Fonction',
+        storyTitle:    'Traverser les frontières',
+        storyImg:      'assets/IMG_5272.jpg',
+        storyCaption:  'Collection ORdures · Conakry',
+        storyText: [
+          'Le cargo est né de la nécessité. Conçu à l\'origine pour les travailleurs qui avaient besoin de porter leurs outils, il est devenu au fil du temps un symbole de liberté et de mouvement.',
+          'Le Cargo ORdures récupère cet héritage fonctionnel et le transpose dans la philosophie NYAMA. Ses poches plaquées ne sont pas une mode — elles sont un hommage à ceux qui traversent les frontières avec pour seul bagage leur savoir-faire.',
+          'Les renforts en lépi aux points de couture principaux unissent l\'utilitaire à l\'artisanal, le pragmatisme à la mémoire culturelle. Un pantalon qui porte du sens à chaque couture.',
+        ],
+        quote: '« Un pantalon taillé pour traverser les frontières. Fonctionnel, ancré, libre. »',
+        steps: [
+          { title: 'Sélection', text: 'Denim de qualité robuste choisi pour sa résistance à l\'usage intensif.' },
+          { title: 'Déconstruction', text: 'Démantèlement et retaillage pour obtenir les pièces du patronage cargo.' },
+          { title: 'Poches', text: 'Poches plaquées multiples assemblées à la main avec coutures apparentes.' },
+          { title: 'Renforts lépi', text: 'Bandes de lépi cousues aux coutures latérales et aux points de tension maximale.' },
+        ],
+      },
+
+      totbag: {
+        badge:    'Pièce 06 · Capsule ORdures',
+        title:    'Le Totbag NYAMA',
+        origin:   'Conakry, Guinée — Color Club · 2024',
+        desc:     'Un objet du quotidien élevé au rang d\'étendard. Toile robuste, anses renforcées, sérigraphie du symbole fu Komo au recto — le Totbag NYAMA est une déclaration d\'appartenance.',
+        specs: [
+          { label: 'Matières',  value: 'Toile de coton robuste · Anses renforcées' },
+          { label: 'Sérigraphie', value: 'Symbole fu Komo — encre noire' },
+          { label: 'Atelier',   value: 'Color Club, Conakry' },
+          { label: 'Édition',   value: 'Numérotée & limitée' },
+          { label: 'Dimensions', value: '40 × 45 cm · Anses 60 cm' },
+        ],
+        price: '65,00 €',
+        edition: 'Pièce numérotée',
+        productId: 'ordures-totbag',
+        hero:  'assets/IMG_2663.jpg',
+        gallery: [
+          { src: 'assets/IMG_1254.jpg', wide: true },
+          { src: 'assets/IMG_2663.jpg' },
+          { src: 'assets/Tezza-8023.jpg' },
+        ],
+        storySubtitle: 'Le Symbole',
+        storyTitle:    'Porter le signe fu',
+        storyImg:      'assets/Tezza-8023.jpg',
+        storyCaption:  'Symbole fu Komo · NYAMA 2024',
+        storyText: [
+          'Le symbole fu est l\'un des 266 signes divins de la confrérie secrète du Komo, société initiatique mandingue. Il représente les principes fondamentaux de la vie : le commencement, le juste milieu et la fin des cycles.',
+          'En sérigraphiant ce symbole sur le Totbag NYAMA, nous le libérons de l\'ésotérisme pour en faire un signe quotidien — visible, portable, transmissible à tous ceux qui comprennent ce qu\'il porte.',
+          'Un objet simple, une toile robuste. Mais chaque fois que vous le portez, vous transportez avec vous une histoire millénaire et un message d\'appartenance silencieux.',
+        ],
+        quote: '« Certains signes n\'ont pas besoin de mots pour être compris. Le fu Komo est l\'un d\'eux. »',
+        steps: [
+          { title: 'Toile', text: 'Coton de qualité, grammage 350g/m², pour une durabilité à l\'usage intensif.' },
+          { title: 'Couture', text: 'Anses doubles renforcées cousues sur toute la longueur du sac.' },
+          { title: 'Sérigraphie', text: 'Impression manuelle du symbole fu Komo en encre noire permanente.' },
+          { title: 'Numérotation', text: 'Chaque totbag est numéroté et tamponné au verso.' },
+        ],
+      },
+
+    };
+
+    /* ─────────────────────────────────────────
+       RENDU
+    ───────────────────────────────────────── */
+    const id = new URLSearchParams(window.location.search).get('id') || 'kimono';
+    const p = PRODUCTS[id];
+
+    if (!p) {
+      window.location.href = 'boutique.html';
+    }
+
+    document.title = `NYAMA — ${p.title}`;
+
+    function buildHTML(p) {
+      const galleryItems = p.gallery.map(g =>
+        `<div class="gallery-cell${g.wide ? ' wide' : ''}" onclick="openLightbox('${g.src}')">
+          <img src="${g.src}" alt="" loading="lazy">
+        </div>`
+      ).join('');
+
+      const steps = p.steps.map((s, i) =>
+        `<div class="fab-step">
+          <span class="fab-step-num">${String(i+1).padStart(2,'0')}</span>
+          <div>
+            <h4>${s.title}</h4>
+            <p>${s.text}</p>
+          </div>
+        </div>`
+      ).join('');
+
+      const specs = p.specs.map(s =>
+        `<div class="prod-spec">
+          <span class="prod-spec-label">${s.label}</span>
+          <span class="prod-spec-value">${s.value}</span>
+        </div>`
+      ).join('');
+
+      const storyParas = p.storyText.map(t => `<p>${t}</p>`).join('');
+
+      const allImgs = [p.hero, ...p.gallery.map(g => g.src)];
+      const thumbs = allImgs.map((src, i) =>
+        `<img src="${src}" alt="" class="${i === 0 ? 'active' : ''}" onclick="setMainImg(this, '${src}')">`
+      ).join('');
+
+      return `
+        <!-- HERO -->
+        <section class="product-hero">
+          <div class="product-images">
+            <div class="product-img-main">
+              <img id="main-img" src="${p.hero}" alt="${p.title}" onclick="openLightbox('${p.hero}')">
+            </div>
+            <div class="product-img-thumbs">${thumbs}</div>
+          </div>
+          <div class="product-sidebar">
+            <span class="prod-badge">${p.badge}</span>
+            <h1 class="prod-title">${p.title}</h1>
+            <p class="prod-origin">${p.origin}</p>
+            <div class="prod-divider"></div>
+            <p class="prod-desc">${p.desc}</p>
+            <div class="prod-specs">${specs}</div>
+            <div class="prod-price-row">
+              <span class="prod-price">${p.price}</span>
+              <span class="prod-edition">${p.edition}</span>
+            </div>
+            ${p.productId !== 'ordures-totbag' ? `
+            <div class="size-selector">
+              <span class="size-selector-label">Taille</span>
+              <div class="size-options">
+                <button class="size-btn" data-size="XS" onclick="selectSize(this)">XS</button>
+                <button class="size-btn" data-size="S" onclick="selectSize(this)">S</button>
+                <button class="size-btn" data-size="M" onclick="selectSize(this)">M</button>
+                <button class="size-btn" data-size="L" onclick="selectSize(this)">L</button>
+                <button class="size-btn" data-size="XL" onclick="selectSize(this)">XL</button>
+              </div>
+              <span class="size-required-msg" id="size-msg">Veuillez sélectionner une taille</span>
+            </div>` : '<p style="font-size:.72rem;letter-spacing:.1em;color:rgba(245,234,212,.4);margin-bottom:1.5rem;">Taille unique</p>'}
+            <button class="btn-acquérir-lg" onclick="addToCartFromPage()">Acquérir la pièce</button>
+            <button class="btn-wishlist" id="btn-wishlist" onclick="toggleWishlist('${p.productId}')">Sauvegarder pour plus tard</button>
+            <div class="share-row">
+              <span class="share-label">Partager</span>
+              <a class="share-btn" href="https://www.instagram.com/nyama.paris" target="_blank" rel="noopener">Instagram</a>
+              <button class="share-btn" onclick="shareProduct()">Copier le lien</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STORY -->
+        <section class="product-story">
+          <div class="story-text-col reveal">
+            <span class="subtitle">${p.storySubtitle}</span>
+            <h2>${p.storyTitle}</h2>
+            <div class="story-divider"></div>
+            ${storyParas}
+          </div>
+          <div class="story-image-col">
+            <img src="${p.storyImg}" alt="${p.storyTitle}" loading="lazy">
+            <div class="story-caption">${p.storyCaption}</div>
+          </div>
+        </section>
+
+        <!-- CITATION -->
+        <div class="product-citation">
+          <blockquote class="reveal">${p.quote}</blockquote>
+        </div>
+
+        <!-- FABRICATION -->
+        <section class="product-fabrication">
+          <div class="fab-inner">
+            <div class="fab-title-col reveal">
+              <span class="subtitle">Fabrication</span>
+              <h2>L'art de faire</h2>
+            </div>
+            <div class="fab-steps reveal">${steps}</div>
+          </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="product-gallery">
+          <div class="product-gallery-header">
+            <span class="subtitle">Galerie</span>
+            <h2>La pièce en images</h2>
+          </div>
+          <div class="gallery-grid">${galleryItems}</div>
+        </section>
+
+        <!-- CTA -->
+        <div class="product-cta-bottom">
+          <a href="boutique.html" class="back-link">← Retour à la collection</a>
+          <div class="cta-right">
+            <span class="cta-price">${p.price}</span>
+            <button class="btn-cta-large" onclick="addToCartFromPage()">Acquérir la pièce</button>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('product-root').innerHTML = buildHTML(p);
+
+    /* ─────────────────────────────────────────
+       INTERACTIONS
+    ───────────────────────────────────────── */
+    function setMainImg(el, src) {
+      document.getElementById('main-img').src = src;
+      document.querySelectorAll('.product-img-thumbs img').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    /* ── SÉLECTION TAILLE ── */
+    let selectedSize = p.productId === 'ordures-totbag' ? 'unique' : null;
+
+    function selectSize(btn) {
+      document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      selectedSize = btn.dataset.size;
+      const msg = document.getElementById('size-msg');
+      if (msg) msg.classList.remove('visible');
+    }
+
+    function addToCartFromPage() {
+      if (!selectedSize) {
+        const msg = document.getElementById('size-msg');
+        if (msg) msg.classList.add('visible');
+        return;
+      }
+      if (window.NyamaCart && typeof window.NyamaCart.addToCart === 'function') {
+        window.NyamaCart.addToCart(p.productId, 1, selectedSize !== 'unique' ? selectedSize : null);
+        window.NyamaCart.openCartDrawer();
+      } else {
+        document.querySelectorAll('.cart-trigger').forEach(el => {
+          const m = el.textContent.match(/\((\d+)\)/);
+          const cur = m ? Number(m[1]) : 0;
+          el.textContent = `Panier (${cur + 1})`;
+        });
+      }
+    }
+
+    /* ── WISHLIST ── */
+    const WISHLIST_KEY = 'nyama_wishlist';
+
+    function getWishlist() {
+      try { return JSON.parse(localStorage.getItem(WISHLIST_KEY) || '[]'); } catch { return []; }
+    }
+
+    function toggleWishlist(productId) {
+      const wl = getWishlist();
+      const idx = wl.indexOf(productId);
+      if (idx >= 0) {
+        wl.splice(idx, 1);
+        setWishlistBtn(false);
+      } else {
+        wl.push(productId);
+        setWishlistBtn(true);
+      }
+      localStorage.setItem(WISHLIST_KEY, JSON.stringify(wl));
+    }
+
+    function setWishlistBtn(saved) {
+      const btn = document.getElementById('btn-wishlist');
+      if (!btn) return;
+      btn.textContent = saved ? '✦ Sauvegardé' : 'Sauvegarder pour plus tard';
+      btn.classList.toggle('saved', saved);
+    }
+
+    setWishlistBtn(getWishlist().includes(p.productId));
+
+    /* ── PARTAGE ── */
+    function shareProduct() {
+      const url = window.location.href;
+      if (navigator.share) {
+        navigator.share({ title: p.title, text: p.desc.substring(0, 120) + '…', url });
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => {
+          const btn = document.querySelector('.share-btn:last-child');
+          if (btn) { const prev = btn.textContent; btn.textContent = 'Copié ✓'; setTimeout(() => btn.textContent = prev, 2000); }
+        });
+      }
+    }
+
+    /* Reveal au scroll */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    initNavAuth();
+  </script>
+
+</body>
+</html>

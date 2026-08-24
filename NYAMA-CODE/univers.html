@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NYAMA | L'Univers — S'habiller pour exister</title>
+    <meta name="description" content="NYAMA — né de la diaspora, fondé à Paris. Un pont entre la rigueur urbaine et la force ancestrale. Sobriété, fierté, héritage.">
+    <meta property="og:title" content="NYAMA — S'habiller pour exister">
+    <meta property="og:description" content="Nés de la diaspora, nous sommes les enfants d'une double culture, à la fois d'ici et d'ailleurs.">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ── HERO MANIFESTO ── */
+        .univers-hero {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 48px;
+            text-align: center;
+            border-bottom: 1px solid rgba(193,133,83,.15);
+            position: relative;
+        }
+        .univers-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(193,133,83,.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+        .univers-hero .chapter-label {
+            font-size: .65rem;
+            letter-spacing: .35em;
+            text-transform: uppercase;
+            color: #C18553;
+            display: block;
+            margin-bottom: 2rem;
+        }
+        .univers-hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.4rem, 6vw, 5rem);
+            font-weight: 400;
+            letter-spacing: .06em;
+            line-height: 1.1;
+            color: #F5EAD4;
+            margin-bottom: 2.5rem;
+            max-width: 820px;
+        }
+        .univers-hero h1 em { font-style: italic; color: #C18553; }
+        .hero-gold-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, #C18553, transparent);
+            margin: 0 auto 2.5rem;
+        }
+        .univers-hero .manifesto-lead {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: rgba(245,234,212,.65);
+            max-width: 680px;
+            line-height: 1.7;
+        }
+
+        /* ── TEXTE MANIFESTE ── */
+        .manifesto-body {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 6rem 48px;
+            border-bottom: 1px solid rgba(193,133,83,.15);
+        }
+        .manifesto-body p {
+            font-size: 1rem;
+            color: rgba(245,234,212,.75);
+            line-height: 2;
+            margin-bottom: 1.8rem;
+        }
+        .manifesto-body p strong {
+            color: #F5EAD4;
+            font-weight: 400;
+        }
+        .manifesto-body .manifesto-em {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: rgba(245,234,212,.85);
+        }
+
+        /* ── 3 PILIERS ── */
+        .philosophy {
+            padding: 6rem 48px;
+            border-bottom: 1px solid rgba(193,133,83,.15);
+        }
+        .philosophy-intro {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 5rem;
+        }
+        .philosophy-intro .phi-label {
+            font-size: .65rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: #C18553;
+            display: block;
+            margin-bottom: 1rem;
+        }
+        .philosophy-intro h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 400;
+            letter-spacing: .04em;
+            color: #F5EAD4;
+        }
+        .philosophy-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .phi-item {
+            padding: 3rem 2.5rem;
+            border-right: 1px solid rgba(193,133,83,.1);
+            position: relative;
+        }
+        .phi-item:last-child { border-right: none; }
+        .phi-num {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 4rem;
+            color: rgba(193,133,83,.1);
+            line-height: 1;
+            display: block;
+            margin-bottom: 1.5rem;
+        }
+        .phi-item h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: #C18553;
+            margin-bottom: .4rem;
+            letter-spacing: .03em;
+        }
+        .phi-item .phi-sub {
+            font-size: .7rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            color: rgba(245,234,212,.35);
+            display: block;
+            margin-bottom: 1.2rem;
+        }
+        .phi-item p {
+            font-size: .9rem;
+            color: rgba(245,234,212,.6);
+            line-height: 1.9;
+        }
+
+        /* ── SPLIT IMAGE + TEXTE ── */
+        .univers-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-top: 1px solid rgba(193,133,83,.15);
+        }
+        .split-image {
+            position: relative;
+            overflow: hidden;
+            min-height: 60vh;
+        }
+        .split-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+        .split-text {
+            padding: 5rem 4.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-left: 1px solid rgba(193,133,83,.1);
+        }
+        .split-text .split-label {
+            font-size: .65rem;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            color: #C18553;
+            display: block;
+            margin-bottom: .9rem;
+        }
+        .split-text h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+            font-weight: 400;
+            color: #F5EAD4;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        .split-divider {
+            width: 30px;
+            height: 1px;
+            background: #C18553;
+            margin-bottom: 1.5rem;
+        }
+        .split-text p {
+            font-size: .9rem;
+            color: rgba(245,234,212,.65);
+            line-height: 1.9;
+        }
+        .split-text p + p { margin-top: 1rem; }
+
+        /* ── CITATION FINALE ── */
+        .univers-citation {
+            padding: 7rem 48px;
+            text-align: center;
+        }
+        .univers-citation blockquote {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.3rem, 2.5vw, 2rem);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+            color: #F5EAD4;
+        }
+        .univers-citation cite {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: .68rem;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            font-style: normal;
+            color: #C18553;
+        }
+
+        /* ── LIENS ── */
+        .univers-links {
+            padding: 4rem 48px;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            border-top: 1px solid rgba(193,133,83,.15);
+            flex-wrap: wrap;
+        }
+        .univers-link-btn {
+            padding: .85rem 2.5rem;
+            background: transparent;
+            border: 1px solid rgba(193,133,83,.35);
+            color: rgba(245,234,212,.7);
+            font-family: 'Alata', sans-serif;
+            font-size: .68rem;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background .25s, border-color .25s, color .25s;
+        }
+        .univers-link-btn:hover {
+            background: #C18553;
+            border-color: #C18553;
+            color: #231713;
+        }
+        .univers-link-btn.primary {
+            background: #C18553;
+            border-color: #C18553;
+            color: #231713;
+        }
+        .univers-link-btn.primary:hover {
+            background: #F5EAD4;
+            border-color: #F5EAD4;
+        }
+
+        /* ── REVEAL ── */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.active { opacity: 1; transform: none; }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .univers-hero { padding: 5rem 24px; }
+            .manifesto-body { padding: 4rem 24px; }
+            .philosophy { padding: 4rem 24px; }
+            .philosophy-container { grid-template-columns: 1fr; }
+            .phi-item { border-right: none; border-bottom: 1px solid rgba(193,133,83,.1); }
+            .phi-item:last-child { border-bottom: none; }
+            .univers-split { grid-template-columns: 1fr; }
+            .split-image { min-height: 60vw; }
+            .split-text { padding: 3.5rem 24px; border-left: none; border-top: 1px solid rgba(193,133,83,.1); }
+            .univers-citation { padding: 5rem 24px; }
+            .univers-links { padding: 3rem 24px; flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body class="page-univers">
+
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="book.html" class="hover-underline">L'Univers</a>
+            <a href="presence.html" class="hover-underline">Notre Présence</a>
+            <a href="contact.html" class="hover-underline">Nous Contacter</a>
+            <a href="boutique.html" class="hover-underline">Boutique</a>
+        </div>
+        <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">NYAMA</a></div>
+        <div class="nav-access">
+            <div class="nav-auth" id="navAuth"></div>
+            <a href="#" class="cart-trigger">Panier (0)</a>
+        </div>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <div class="univers-hero">
+        <span class="chapter-label">Notre histoire · Paris × Conakry</span>
+        <h1>S'habiller<br>pour <em>exister</em></h1>
+        <div class="hero-gold-line"></div>
+        <p class="manifesto-lead">"Nés de la diaspora, nous sommes les enfants d'une double culture, à la fois d'ici et d'ailleurs."</p>
+    </div>
+
+    <!-- ── MANIFESTE ── -->
+    <div class="manifesto-body reveal">
+        <p>Trop souvent, nos styles et nos identités complexes sont assimilés ou méprisés. Mais nous sommes fiers de nos origines, de notre histoire et de notre héritage. <strong>Pour nous, s'assimiler, c'est se cacher.</strong> Alors il faut s'habiller pour exister.</p>
+        <p>NYAMA est le fruit d'une longue réflexion sur la représentativité et l'image de soi. Fondé à Paris, produit à Conakry — c'est un pont entre la rigueur urbaine et la force ancestrale africaine.</p>
+        <p class="manifesto-em">Nous ne faisons pas des vêtements. Nous fabriquons des déclarations. Chaque pièce est un acte politique doux — celui de porter son origine sans s'en excuser.</p>
+        <p>Le nom <strong>NYAMA</strong> — « déchet » en mandingue — est notre paradoxe fondateur. Ce que le monde a rejeté, nous le transformons en objet d'art numéroté. Ce qui était méprisé devient précieux. C'est notre programme.</p>
+    </div>
+
+    <!-- ── 3 PILIERS ── -->
+    <section class="philosophy">
+        <div class="philosophy-intro reveal">
+            <span class="phi-label">Les trois temps</span>
+            <h2>Notre philosophie</h2>
+        </div>
+        <div class="philosophy-container">
+            <div class="phi-item reveal">
+                <span class="phi-num">01</span>
+                <h3>Daminé</h3>
+                <span class="phi-sub">Le commencement</span>
+                <p>Tout commence par un geste — celui de choisir de porter son histoire plutôt que de la cacher. La première capsule, "Le Courrier du Fouta", incarne ce commencement : denim rejeté rencontrant lépi ancestral.</p>
+            </div>
+            <div class="phi-item reveal">
+                <span class="phi-num">02</span>
+                <h3>Tyémantyé</h3>
+                <span class="phi-sub">L'équilibre</span>
+                <p>Entre Paris et Conakry. Entre la rue et l'atelier. Entre le rejet et la renaissance. NYAMA vit dans cet entre-deux et refuse de choisir — parce que c'est précisément dans cet espace que quelque chose de nouveau peut naître.</p>
+            </div>
+            <div class="phi-item reveal">
+                <span class="phi-num">03</span>
+                <h3>Laban</h3>
+                <span class="phi-sub">La fin / La transmission</span>
+                <p>Une pièce numérotée ne meurt pas. Elle se transmet. Elle porte les traces de celui qui l'a portée avant, et attend celui qui la portera après. Laban n'est pas une fin — c'est un passage.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── SPLIT ── -->
+    <div class="univers-split">
+        <div class="split-image reveal">
+            <img src="assets/Tezza-8584.jpg" alt="NYAMA — atelier Color Club, Conakry" loading="lazy">
+        </div>
+        <div class="split-text reveal">
+            <span class="split-label">L'atelier</span>
+            <h2>Fabriqué à Conakry,<br>porté dans le monde</h2>
+            <div class="split-divider"></div>
+            <p>Toutes les pièces ORdures sont assemblées à la main au Color Club, un atelier de Conakry. Seize heures de travail par kimono. Des gestes lents, précis, irremplaçables.</p>
+            <p>Nous croyons que la fabrication est aussi un message : en choisissant de produire en Guinée, nous refusons la logique qui vide les territoires africains de leur valeur pour n'en garder que la matière brute.</p>
+        </div>
+    </div>
+
+    <!-- ── CITATION ── -->
+    <div class="univers-citation">
+        <blockquote class="reveal">
+            "Le vêtement est le premier langage que le monde lit sur vous. Nous voulons que ce langage soit le vôtre — pas celui qu'on vous a imposé."
+            <cite>NYAMA — Manifeste 2024</cite>
+        </blockquote>
+    </div>
+
+    <!-- ── LIENS ── -->
+    <div class="univers-links reveal">
+        <a href="boutique.html" class="univers-link-btn primary">Voir la boutique</a>
+        <a href="book.html" class="univers-link-btn">Dossier éditorial complet</a>
+        <a href="presence.html" class="univers-link-btn">Nos présences</a>
+    </div>
+
+    <footer>
+        <div class="footer-content reveal">
+            <div class="footer-logo">NYAMA</div>
+            <p>SOBRIÉTÉ • FIERTÉ • HÉRITAGE</p>
+            <div class="footer-socials">
+                <a href="https://www.instagram.com/nyama.paris" target="_blank" rel="noopener" aria-label="Instagram NYAMA">Instagram</a>
+                <a href="book.html" aria-label="L'Univers">Archives</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 NYAMA - Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <div id="cart-drawer" class="hidden" aria-hidden="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="auth.js"></script>
+    <script src="products.js"></script>
+    <script src="cart.js"></script>
+    <script src="nav.js"></script>
+    <script>
+        initNavAuth();
+
+        const revealAll = () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 60) el.classList.add('active');
+            });
+        };
+        window.addEventListener('scroll', revealAll);
+        window.addEventListener('load', revealAll);
+    </script>
+</body>
+</html>

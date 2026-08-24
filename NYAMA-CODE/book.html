@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYAMA — L'Univers | Dossier de Presse 2026</title>
+  <meta name="description" content="L'univers NYAMA : histoire, philosophie, collections ORdures & Timbres. Fondé à Paris, fabriqué à Conakry. Upcycling artisanal & héritage africain.">
+  <meta property="og:title" content="NYAMA — L'Univers">
+  <meta property="og:description" content="Sobriété · Fierté · Héritage. La marque afro-urbaine née de la diaspora.">
+  <meta property="og:type" content="website">
+  <meta name="robots" content="index, follow">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --noir:        #231713;          /* brun très foncé — charte NYAMA */
+      --creme:       #F5EAD4;          /* crème ivoire — charte NYAMA */
+      --or:          #C18553;          /* camel doré — charte NYAMA */
+      --brun:        #5E3023;          /* brun moyen — charte NYAMA */
+      --brun-fonce:  #2D1300;          /* brun profond — charte NYAMA */
+      --gris:        rgba(193,133,83,.15); /* séparateurs ton-sur-ton */
+      --ff-titre: 'Didot', 'Playfair Display', Georgia, serif;
+      --ff-body:  'Alata', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--noir);
+      color: var(--creme);
+      font-family: var(--ff-body);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── TYPOGRAPHIE ──────────────────────────────────── */
+    h1 { font-family: var(--ff-titre); font-size: clamp(2.8rem,7vw,6rem); font-weight: 400; letter-spacing: .04em; line-height: 1.05; }
+    h2 { font-family: var(--ff-titre); font-size: clamp(1.8rem,4vw,3.2rem); font-weight: 400; letter-spacing: .05em; line-height: 1.15; }
+    h3 { font-family: var(--ff-titre); font-size: clamp(1.3rem,2.5vw,2rem); font-weight: 400; letter-spacing: .06em; }
+    .subtitle { font-family: var(--ff-body); font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--or); display: block; margin-bottom: .8rem; }
+    .italic { font-family: var(--ff-titre); font-style: italic; }
+    p { font-size: .95rem; line-height: 1.9; color: rgba(245,234,212,.85); }
+    strong { color: var(--creme); font-weight: 600; }
+
+    /* ── UTILITAIRES ──────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+    .divider { width: 40px; height: 1px; background: var(--or); margin: 2rem 0; }
+    .divider--center { margin: 2rem auto; }
+    .text-center { text-align: center; }
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+
+    /* ── COVER ────────────────────────────────────────── */
+    .cover {
+      height: 100vh; min-height: 700px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: var(--noir);
+    }
+    .cover-logo { margin-bottom: 3rem; }
+    .cover-logo svg { width: 160px; height: auto; }
+    .cover h1 { font-size: clamp(3rem,8vw,7rem); letter-spacing: .25em; text-align: center; }
+    .cover-sub { margin-top: 2rem; font-size: .75rem; letter-spacing: .4em; text-transform: uppercase; color: rgba(245,234,212,.4); }
+    .cover-year { position: absolute; bottom: 3rem; right: 48px; font-size: .7rem; letter-spacing: .2em; color: rgba(245,234,212,.25); }
+    .cover-scroll { position: absolute; bottom: 3rem; left: 48px; font-size: .65rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245,234,212,.3); writing-mode: vertical-rl; }
+
+    /* ── HERO EDITORIAL ───────────────────────────────── */
+    .hero-editorial {
+      height: 100vh; min-height: 640px; position: relative; overflow: hidden;
+      display: flex; align-items: flex-end;
+    }
+    .hero-editorial img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .hero-editorial .overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(35,23,19,.9) 0%, rgba(35,23,19,.1) 50%, transparent 100%); }
+    .hero-editorial .hero-text { position: relative; z-index: 2; padding: 4rem 48px; max-width: 640px; }
+    .hero-editorial .hero-text h2 { font-size: clamp(2rem,5vw,4rem); }
+
+    /* ── SPLIT SECTION (image + texte) ────────────────── */
+    .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 70vh; }
+    .split.reverse { direction: rtl; }
+    .split.reverse > * { direction: ltr; }
+    .split-img { position: relative; overflow: hidden; }
+    .split-img img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .split-content { display: flex; flex-direction: column; justify-content: center; padding: 5rem 5rem 5rem 6rem; }
+    .split.reverse .split-content { padding: 5rem 6rem 5rem 5rem; }
+
+    /* ── CHAPTER OPENER ───────────────────────────────── */
+    .chapter-opener {
+      height: 100vh; min-height: 640px; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: flex-start;
+    }
+    .chapter-opener img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .chapter-opener .overlay { position: absolute; inset: 0; background: rgba(35,23,19,.55); }
+    .chapter-opener .chapter-text { position: relative; z-index: 2; padding: 0 80px; }
+    .chapter-opener .chapter-num { font-size: .72rem; letter-spacing: .35em; text-transform: uppercase; color: var(--or); margin-bottom: 1rem; }
+    .chapter-opener h2 { font-size: clamp(2.5rem,6vw,5rem); }
+
+    /* ── SECTION TEXTE CENTRÉ ─────────────────────────── */
+    .section-text {
+      padding: 8rem 0;
+      text-align: center;
+    }
+    .section-text .inner { max-width: 780px; margin: 0 auto; padding: 0 48px; }
+    .section-text h2 { margin-bottom: 1.5rem; }
+    .section-text p { font-size: 1rem; }
+    .section-text p + p { margin-top: 1.2rem; }
+
+    /* ── CITATION ─────────────────────────────────────── */
+    .citation {
+      padding: 7rem 48px;
+      text-align: center;
+      border-top: 1px solid var(--gris);
+      border-bottom: 1px solid var(--gris);
+    }
+    .citation blockquote { font-family: var(--ff-titre); font-style: italic; font-size: clamp(1.4rem,3vw,2.4rem); max-width: 860px; margin: 0 auto; line-height: 1.4; color: var(--creme); }
+    .citation cite { display: block; margin-top: 2rem; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; font-style: normal; color: var(--or); }
+
+    /* ── GRILLE PRODUITS ──────────────────────────────── */
+    .products-header { padding: 7rem 48px 4rem; text-align: center; }
+    .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--gris); }
+    .product-card { background: var(--noir); display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+    .product-card-img { position: relative; overflow: hidden; background: #2D1300; }
+    .product-card-img img { width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 3rem; display: block; transition: transform .6s ease; }
+    .product-card:hover .product-card-img img { transform: scale(1.04); }
+    .product-card-info { display: flex; flex-direction: column; justify-content: center; padding: 3rem; }
+    .product-card-info .product-code { font-size: .65rem; letter-spacing: .3em; text-transform: uppercase; color: var(--or); margin-bottom: .8rem; }
+    .product-card-info h3 { margin-bottom: 1.2rem; }
+    .product-card-info p { font-size: .88rem; }
+    .product-card-info .product-quote { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--gris); font-family: var(--ff-titre); font-style: italic; font-size: .95rem; color: rgba(245,234,212,.6); }
+
+    /* ── GALERIE ──────────────────────────────────────── */
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+    .gallery-item { position: relative; overflow: hidden; aspect-ratio: 3/4; }
+    .gallery-item.wide { grid-column: span 2; aspect-ratio: 16/9; }
+    .gallery-item.tall { grid-row: span 2; aspect-ratio: auto; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform .7s ease; }
+    .gallery-item:hover img { transform: scale(1.03); }
+
+    /* ── MANIFESTE SECTION ────────────────────────────── */
+    .manifeste {
+      padding: 8rem 0;
+      background: linear-gradient(135deg, #2D1300 0%, #231713 100%);
+    }
+    .manifeste .inner { max-width: 860px; margin: 0 auto; padding: 0 48px; }
+    .manifeste h2 { text-align: center; margin-bottom: 3rem; }
+    .manifeste p { font-size: 1rem; }
+    .manifeste p + p { margin-top: 1.3rem; }
+
+    /* ── FONDATEURS ───────────────────────────────────── */
+    .fondateurs { padding: 8rem 0; }
+    .fondateurs .inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+    .fondateurs-img { position: relative; }
+    .fondateurs-img img { width: 100%; object-fit: cover; display: block; }
+    .fondateurs-img::after { content: ''; position: absolute; inset: -1px; border: 1px solid var(--gris); pointer-events: none; }
+    .fondateurs-text p + p { margin-top: 1.2rem; }
+
+    /* ── LOGO SECTION ─────────────────────────────────── */
+    .logo-section { padding: 8rem 0; text-align: center; }
+    .logo-section .logo-wrap { margin: 4rem auto; width: 220px; }
+    .logo-section .logo-wrap svg { width: 100%; height: auto; }
+    .logo-pillars { display: flex; justify-content: center; gap: 5rem; margin-top: 4rem; }
+    .logo-pillar { text-align: center; }
+    .logo-pillar .num { display: block; font-size: .65rem; letter-spacing: .3em; color: var(--or); margin-bottom: .5rem; }
+    .logo-pillar h4 { font-family: var(--ff-titre); font-size: 1.2rem; font-weight: 400; letter-spacing: .05em; margin-bottom: .3rem; }
+    .logo-pillar p { font-size: .82rem; color: rgba(245,234,212,.5); }
+
+    /* ── PATTERN BAND ─────────────────────────────────── */
+    .pattern-band {
+      height: 120px; overflow: hidden; position: relative;
+      background: #231713;
+    }
+    .pattern-band svg { width: 100%; height: 100%; opacity: .15; }
+
+    /* ── STATS / CHIFFRES ─────────────────────────────── */
+    .stats { padding: 6rem 48px; display: flex; justify-content: center; gap: 8rem; border-top: 1px solid var(--gris); border-bottom: 1px solid var(--gris); }
+    .stat { text-align: center; }
+    .stat-num { font-family: var(--ff-titre); font-size: 3rem; display: block; color: var(--creme); }
+    .stat-label { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(245,234,212,.5); margin-top: .3rem; display: block; }
+
+    /* ── CLOSING ──────────────────────────────────────── */
+    .closing {
+      height: 100vh; min-height: 640px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 0 48px;
+      background: var(--noir);
+      position: relative;
+    }
+    .closing h2 { font-size: clamp(2rem,6vw,5rem); letter-spacing: .1em; }
+    .closing p { margin-top: 2rem; font-size: 1rem; color: rgba(245,234,212,.55); max-width: 480px; }
+    .closing .contact-grid { display: flex; gap: 4rem; margin-top: 4rem; justify-content: center; }
+    .contact-block { text-align: left; }
+    .contact-block .label { font-size: .65rem; letter-spacing: .25em; text-transform: uppercase; color: var(--or); margin-bottom: .5rem; }
+    .contact-block .value { font-size: .9rem; color: rgba(245,234,212,.7); }
+    .closing-logo { margin-bottom: 4rem; }
+    .closing-logo svg { width: 80px; opacity: .6; }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer { padding: 2.5rem 48px; border-top: 1px solid var(--gris); display: flex; justify-content: space-between; align-items: center; }
+    footer .footer-left { font-size: .7rem; letter-spacing: .15em; color: rgba(245,234,212,.3); }
+    footer .footer-right { font-size: .7rem; letter-spacing: .15em; color: rgba(245,234,212,.3); }
+
+    /* ── GRILLE PIÈCES ORDURES ───────────────────────── */
+    .ordures-pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--gris); }
+    .ordures-piece { background: var(--noir); }
+    .ordures-piece-img { aspect-ratio: 2/3; overflow: hidden; }
+    .ordures-piece-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform .7s ease; }
+    .ordures-piece:hover .ordures-piece-img img { transform: scale(1.04); }
+    .ordures-piece-info { padding: 2rem 2rem 2.5rem; }
+    .ordures-piece-info .piece-num { font-size: .62rem; letter-spacing: .3em; text-transform: uppercase; color: var(--or); display: block; margin-bottom: .5rem; }
+    .ordures-piece-info h3 { font-family: var(--ff-titre); font-size: 1.15rem; font-weight: 400; letter-spacing: .05em; margin-bottom: .5rem; }
+    .ordures-piece-info p { font-size: .82rem; color: rgba(245,234,212,.6); line-height: 1.7; }
+    @media (max-width: 900px) { .ordures-pieces { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .ordures-pieces { grid-template-columns: 1fr; } }
+
+    /* ── PRINT ────────────────────────────────────────── */
+    @media print {
+      nav { display: none; }
+      .cover, .chapter-opener, .hero-editorial { height: auto; min-height: 0; page-break-after: always; }
+      .cover { padding: 8rem 0; }
+      .products-grid { grid-template-columns: 1fr; }
+      .product-card { grid-template-columns: 1fr 1fr; }
+      body { background: white; color: #111; }
+      :root { --creme: #111; --noir: #fff; }
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 900px) {
+      .container, .section-text .inner, .manifeste .inner { padding: 0 24px; }
+      nav { padding: 1.2rem 24px; }
+      .nav-links { display: none; }
+      .split { grid-template-columns: 1fr; }
+      .split-content { padding: 3rem 24px; }
+      .split.reverse .split-content { padding: 3rem 24px; }
+      .split-img { min-height: 50vw; }
+      .fondateurs .inner { grid-template-columns: 1fr; gap: 3rem; }
+      .products-grid { grid-template-columns: 1fr; }
+      .product-card { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+      .gallery-item.wide { grid-column: span 2; }
+      .stats { flex-direction: column; gap: 3rem; }
+      .logo-pillars { gap: 2rem; }
+      .chapter-opener .chapter-text { padding: 0 24px; }
+      .citation { padding: 5rem 24px; }
+      .closing .contact-grid { flex-direction: column; gap: 2rem; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVIGATION ══ -->
+  <nav class="navbar">
+    <div class="nav-links">
+      <a href="book.html" class="hover-underline active">L'Univers</a>
+      <a href="presence.html" class="hover-underline">Notre Présence</a>
+      <a href="contact.html" class="hover-underline">Nous Contacter</a>
+      <a href="boutique.html" class="hover-underline">Boutique</a>
+    </div>
+    <div class="logo"><a href="index.html" style="text-decoration:none; color:inherit;">NYAMA</a></div>
+    <div class="nav-access">
+      <div class="nav-auth" id="navAuth"></div>
+      <a href="#" class="cart-trigger">Panier (0)</a>
+    </div>
+  </nav>
+
+
+  <!-- ══ 1. COVER ══ -->
+  <section class="cover" id="cover">
+    <div class="cover-logo reveal">
+      <svg viewBox="0 0 200 195" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo NYAMA">
+        <!-- Triangle -->
+        <path d="M100 8 L192 148 L8 148 Z" stroke="#F5EAD4" stroke-width="1.8" fill="none"/>
+        <!-- Centre : croix verticale -->
+        <line x1="100" y1="8" x2="100" y2="148" stroke="#F5EAD4" stroke-width="9"/>
+        <!-- Centre : barre horizontale -->
+        <line x1="78" y1="90" x2="122" y2="90" stroke="#F5EAD4" stroke-width="9"/>
+        <!-- X gauche -->
+        <line x1="30" y1="72" x2="78" y2="148" stroke="#F5EAD4" stroke-width="11"/>
+        <line x1="30" y1="148" x2="78" y2="72" stroke="#F5EAD4" stroke-width="11"/>
+        <!-- X droit -->
+        <line x1="122" y1="72" x2="170" y2="148" stroke="#F5EAD4" stroke-width="11"/>
+        <line x1="122" y1="148" x2="170" y2="72" stroke="#F5EAD4" stroke-width="11"/>
+        <!-- Logotype -->
+        <text x="100" y="185" text-anchor="middle" font-family="'Didot', 'Playfair Display', Georgia, serif" font-size="26" fill="#F5EAD4" letter-spacing="6">NYAMA</text>
+      </svg>
+    </div>
+    <h1 class="reveal" style="animation-delay:.2s">DOSSIER<br>DE PRESSE</h1>
+    <p class="cover-sub reveal" style="animation-delay:.4s">Paris · 2026</p>
+    <span class="cover-year">© NYAMA 2026</span>
+    <span class="cover-scroll">Défiler</span>
+  </section>
+
+
+  <!-- ══ 2. INTRO ÉDITORIALE ══ -->
+  <section class="hero-editorial">
+    <img src="assets/Tezza-0703.jpg" alt="NYAMA Editorial — Dakar" data-slot-id="hero-editorial">
+    <div class="overlay"></div>
+    <div class="hero-text reveal">
+      <span class="subtitle">La marque</span>
+      <h2 class="italic">Trouvez votre nyama,<br>portez votre NYAMA...</h2>
+    </div>
+  </section>
+
+
+  <!-- ══ 3. NOTRE HISTOIRE ══ -->
+  <section class="fondateurs" id="histoire">
+    <div class="inner">
+      <div class="fondateurs-img reveal">
+        <img src="assets/IMG_5250.jpg" alt="NYAMA — Fondateurs" data-slot-id="histoire">
+      </div>
+      <div class="fondateurs-text reveal">
+        <span class="subtitle">Notre Histoire</span>
+        <h2>Fondée en 2023 à Paris</h2>
+        <div class="divider"></div>
+        <p>Fondée en 2023 à Paris par <strong>Ibrahima Doumbouya, Marwan Masmoudi & Gloire Joël Bopossa Samory</strong>, NYAMA naît d'une longue réflexion sur la représentation et l'image de soi.</p>
+        <p>Fiers de cultures mêlées et d'un refus de s'effacer. Pour nous, s'assimiler, c'est se nier. NYAMA propose des pièces sobres et puissantes, inspirées par l'histoire, les cultures et un héritage invisible pour s'affirmer avec style.</p>
+        <p>Chaque vêtement porte un message, une mémoire, une identité : celle de l'énergie vitale.</p>
+        <div class="divider" style="margin-top:2.5rem"></div>
+        <p style="font-size:.78rem; letter-spacing:.15em; text-transform:uppercase; color:var(--or)">Sobriété &nbsp;·&nbsp; Fierté &nbsp;·&nbsp; Héritage</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ 4. POURQUOI NYAMA ? ══ -->
+  <section class="split">
+    <div class="split-img">
+      <img src="assets/IMG_1254.jpg" alt="Pourquoi NYAMA" data-slot-id="pourquoi">
+    </div>
+    <div class="split-content reveal">
+      <span class="subtitle">Pourquoi NYAMA ?</span>
+      <h2>La force<br>vitale invisible</h2>
+      <div class="divider"></div>
+      <p>Le <strong>Nyama</strong>, dans la spiritualité mandingue et dogon, est une force vitale invisible qui anime les êtres, les objets et les esprits des ancêtres.</p>
+      <p>En bambara, il désigne aussi les «&nbsp;ordures&nbsp;», avec un proverbe révélateur&nbsp;: «&nbsp;Tout se cache sous les ordures, mais l'ordure n'a nulle part où se cacher.&nbsp;»</p>
+      <p>La société <strong>Nyamakala</strong>, caste d'artisans griots, forgerons, tisserands et cordonniers, assure la transmission de la mémoire, des savoirs et du lien social au cœur d'empires ouest-africains tels que le Mali et le Songhaï.</p>
+      <p>Chez NYAMA, ce concept est notre source. À travers chaque création, nous cherchons à transmettre un héritage précieux et à incarner des valeurs durables, culturelles et profondément humaines.</p>
+    </div>
+  </section>
+
+
+  <!-- ══ 5. NOTRE LOGO ══ -->
+  <section class="logo-section">
+    <div class="container reveal">
+      <span class="subtitle">Notre Symbole</span>
+      <h2>Le Signe <em>Fu</em></h2>
+      <p style="max-width:680px;margin:1.5rem auto 0;font-size:.95rem">Le logo symbolise le NYAMA — mélange de nos valeurs et du signe «&nbsp;fu&nbsp;» (principes de la vie), issu d'un des 266 signes Divins de la confrérie secrète du <strong>Komo</strong>, représenté par trois croix.</p>
+    </div>
+    <div class="logo-wrap">
+      <svg viewBox="0 0 200 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 8 L192 148 L8 148 Z" stroke="#C18553" stroke-width="1.5" fill="none"/>
+        <line x1="100" y1="8" x2="100" y2="148" stroke="#F5EAD4" stroke-width="9"/>
+        <line x1="78" y1="90" x2="122" y2="90" stroke="#F5EAD4" stroke-width="9"/>
+        <line x1="30" y1="72" x2="78" y2="148" stroke="#F5EAD4" stroke-width="11"/>
+        <line x1="30" y1="148" x2="78" y2="72" stroke="#F5EAD4" stroke-width="11"/>
+        <line x1="122" y1="72" x2="170" y2="148" stroke="#F5EAD4" stroke-width="11"/>
+        <line x1="122" y1="148" x2="170" y2="72" stroke="#F5EAD4" stroke-width="11"/>
+        <text x="100" y="185" text-anchor="middle" font-family="'Didot', 'Playfair Display', Georgia, serif" font-size="26" fill="#F5EAD4" letter-spacing="6">NYAMA</text>
+      </svg>
+    </div>
+    <div class="logo-pillars reveal">
+      <div class="logo-pillar">
+        <span class="num">01</span>
+        <h4>Daminè</h4>
+        <p>Le commencement</p>
+      </div>
+      <div class="logo-pillar">
+        <span class="num">02</span>
+        <h4>Tyémantyé</h4>
+        <p>Le juste milieu</p>
+      </div>
+      <div class="logo-pillar">
+        <span class="num">03</span>
+        <h4>Laban</h4>
+        <p>La fin des cycles</p>
+      </div>
+    </div>
+    <p style="max-width:680px;margin:3rem auto 0;padding:0 24px;font-size:.88rem;color:rgba(245,234,212,.5);text-align:center">Ce symbole est intégré à un polygone à 3 faces pour évoquer les notions d'harmonie, de progrès et de réussite. Le logotype est composé d'une police de caractère classique qui équilibre les origines africaines du symbole avec son positionnement urbain.</p>
+  </section>
+
+
+  <!-- ══ BANDE PATTERN ══ -->
+  <div class="pattern-band" aria-hidden="true">
+    <svg viewBox="0 0 800 120" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="pat" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+          <line x1="15" y1="5" x2="25" y2="55" stroke="#F5EAD4" stroke-width="2.5"/>
+          <line x1="15" y1="55" x2="25" y2="5" stroke="#F5EAD4" stroke-width="2.5"/>
+          <line x1="35" y1="5" x2="45" y2="55" stroke="#F5EAD4" stroke-width="2.5"/>
+          <line x1="35" y1="55" x2="45" y2="5" stroke="#F5EAD4" stroke-width="2.5"/>
+          <line x1="30" y1="0" x2="30" y2="60" stroke="#F5EAD4" stroke-width="2"/>
+          <line x1="22" y1="30" x2="38" y2="30" stroke="#F5EAD4" stroke-width="1.5"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="120" fill="url(#pat)"/>
+    </svg>
+  </div>
+
+
+  <!-- ══ 6. CHAPITRE I — LE COURRIER ══ -->
+  <section class="chapter-opener" id="chapitre1">
+    <img src="assets/courrier_fond.jpg" alt="Chapitre I — Le Courrier" data-slot-id="chap1-opener">
+    <div class="overlay"></div>
+    <div class="chapter-text reveal">
+      <p class="chapter-num">Chapitre I</p>
+      <h2>CAPSULE :<br>Le Courrier</h2>
+    </div>
+  </section>
+
+  <!-- Manifeste Chapitre 1 -->
+  <section class="citation">
+    <blockquote class="reveal">
+      «&nbsp;La réception d'un courrier de nos ancêtres à destination des nouvelles générations — une lettre pour la mémoire, une lettre pour le devoir, une lettre pour l'espoir.&nbsp;»
+    </blockquote>
+  </section>
+
+  <section class="section-text">
+    <div class="inner reveal">
+      <span class="subtitle">Le Manifeste</span>
+      <h2>S'habiller pour exister</h2>
+      <div class="divider divider--center"></div>
+      <p>L'aventure NYAMA commence avec une capsule lourde en symbolique. Les designs choisis sont une <strong>réappropriation de l'iconographie coloniale africaine du XX<sup>e</sup> siècle</strong>. Le t-shirt faisant guise d'allégorie à une lettre postale affranchie : symbole au centre, timbre sur le dos. À chacun de connecter avec son message en incarnant le contenu du courrier.</p>
+    </div>
+  </section>
+
+  <!-- Grille des 4 tee-shirts -->
+  <div class="products-grid">
+
+    <!-- DONSO -->
+    <div class="product-card reveal">
+      <div class="product-card-img">
+        <img src="assets/togohd.png" alt="Timbre DONSO — Togo 1947">
+      </div>
+      <div class="product-card-info">
+        <span class="product-code">Modèle 01 · Togo 1947</span>
+        <h3>DONSO</h3>
+        <p class="italic" style="font-size:.95rem;color:var(--or);margin-bottom:.8rem">Le chasseur</p>
+        <p>Ce timbre togolais de 1947 rend hommage aux <strong>Batammariba</strong> et aux dozos chasseurs d'Afrique de l'Ouest qui veillent sur leur communauté.</p>
+        <p style="margin-top:.8rem">Délier le timbre de toute frontière : le chasseur n'incarne pas une nation, mais une quête intérieure, un regard ancré et libre sur le monde.</p>
+        <p class="product-quote">«&nbsp;Quand l'esprit du chasseur sommeille en chacun de nous&nbsp;»</p>
+      </div>
+    </div>
+
+    <!-- AL GAZEL -->
+    <div class="product-card reveal">
+      <div class="product-card-img">
+        <img src="assets/TUNISIEHD.png" alt="Timbre AL GAZEL — Tunisie 1952">
+      </div>
+      <div class="product-card-info">
+        <span class="product-code">Modèle 02 · Tunisie 1952</span>
+        <h3>AL GAZEL</h3>
+        <p class="italic" style="font-size:.95rem;color:var(--or);margin-bottom:.8rem">La gazelle de l'Atlas</p>
+        <p>Ce t-shirt porte un timbre tunisien inspiré du <strong>musée du Bardo</strong>. Derrière la porte : l'exil. Symbole de liberté, la gazelle de l'Atlas, espèce menacée, incarne ici l'Afrique vivante et insaisissable.</p>
+        <p style="margin-top:.8rem">Chez NYAMA, elle guide celles et ceux qui, loin de fuir, avancent. Car la liberté ne connaît pas de frontières.</p>
+        <p class="product-quote">«&nbsp;Un symbole de liberté, dans les espaces indomptables&nbsp;»</p>
+      </div>
+    </div>
+
+    <!-- MARIAMA -->
+    <div class="product-card reveal">
+      <div class="product-card-img">
+        <img src="assets/GUINEhd.png" alt="Timbre MARIAMA — Guinée 1940">
+      </div>
+      <div class="product-card-info">
+        <span class="product-code">Modèle 03 · Guinée 1940</span>
+        <h3>MARIAMA</h3>
+        <p class="italic" style="font-size:.95rem;color:var(--or);margin-bottom:.8rem">Hommage à la Femme</p>
+        <p>Orné d'un timbre guinéen de 1940 représentant une femme du <strong>Fouta-Djalon</strong> coiffée du «&nbsp;Dioubaadé&nbsp;». Son port altier incarne la mémoire des ancêtres.</p>
+        <p style="margin-top:.8rem">De Marianne à Mariama, nous saluons ces femmes libres et fières, dont la force dépasse les frontières et défie le temps.</p>
+        <p class="product-quote">«&nbsp;Portez la force, le courage et la douceur des femmes d'Afrique&nbsp;»</p>
+      </div>
+    </div>
+
+    <!-- NSIMBA & NZUZI -->
+    <div class="product-card reveal">
+      <div class="product-card-img">
+        <img src="assets/CONGO_001.png" alt="Timbre NSIMBA & NZUZI — Congo 1932">
+      </div>
+      <div class="product-card-info">
+        <span class="product-code">Modèle 04 · Congo 1932</span>
+        <h3>NSIMBA &amp; NZUZI</h3>
+        <p class="italic" style="font-size:.95rem;color:var(--or);margin-bottom:.8rem">Les liens fraternels invisibles</p>
+        <p>Ce timbre congolais de 1932 montre deux frères jouant du <strong>Tuti</strong>, flûte rituelle. Les jumeaux incarnent la fertilité, la chance et la protection. Leur lien sacré symbolise l'équilibre entre visible et invisible.</p>
+        <p style="margin-top:.8rem">Un appel à la fraternité et à la force de l'union dans l'espoir d'un monde meilleur.</p>
+        <p class="product-quote">«&nbsp;Lorsque les frères s'entendent, les ennemis ont peur&nbsp;»</p>
+      </div>
+    </div>
+
+  </div><!-- /products-grid -->
+
+
+  <!-- ══ 7. CHAPITRE II — ORDURES ══ -->
+  <section class="chapter-opener" id="chapitre2" style="margin-top:3px">
+    <img src="assets/IMG_5278.jpg" alt="Chapitre II — ORdures" data-slot-id="chap2-opener">
+    <div class="overlay"></div>
+    <div class="chapter-text reveal">
+      <p class="chapter-num">Chapitre II</p>
+      <h2>CAPSULE :<br>ORdures</h2>
+    </div>
+  </section>
+
+  <!-- La genèse -->
+  <section class="split" style="margin-top:3px">
+    <div class="split-img">
+      <img src="assets/kim-volant.jpg" alt="Kimono NYAMA — Denim & Lépi" data-slot-id="genese">
+    </div>
+    <div class="split-content reveal">
+      <span class="subtitle">La Genèse</span>
+      <h2>Du déchet<br>à la renaissance</h2>
+      <div class="divider"></div>
+      <p>L'Afrique, premier exportateur de coton brut au monde, est devenue la principale destination des déchets vestimentaires mondiaux. C'est de ce paradoxe que naît le <strong>kimono NYAMA</strong>.</p>
+      <p>Fidèle à son nom «&nbsp;déchet&nbsp;», que nous transformons en symbole de renaissance, il réinvente ce que le monde avait rejeté.</p>
+      <p>Symbole d'élégance japonaise et de résilience africaine, le kimono NYAMA est une pièce robuste, noble et efficace, pensée pour dénoncer la surconsommation tout en révélant la <strong>puissance créative de l'Afrique</strong>.</p>
+    </div>
+  </section>
+
+  <!-- La matière -->
+  <section class="split reverse">
+    <div class="split-img">
+      <img src="assets/kim-fond-jean.jpg" alt="Denim & Lépi — Matière" data-slot-id="matiere">
+    </div>
+    <div class="split-content reveal">
+      <span class="subtitle">La Matière</span>
+      <h2>Denim & Lépi —<br>deux mondes, une pièce</h2>
+      <div class="divider"></div>
+      <p>À Conakry, au marché de friperies de <strong>Madina</strong>, nous avons sélectionné le denim, matière brute et universelle, pour lui offrir une seconde vie.</p>
+      <p>Il rencontre le <strong>lépi guinéen</strong>, tissé artisanalement et teinté à l'indigo naturel, patrimoine vivant et symbole de dignité.</p>
+      <p>Deux cauris naturels cousus sur les poches avant rappellent la richesse, la protection et la spiritualité africaine. Chaque fibre, chaque détail raconte un voyage : <em>du rebus au luxe, du passé au contemporain.</em></p>
+    </div>
+  </section>
+
+  <!-- L'atelier -->
+  <section class="split">
+    <div class="split-img">
+      <img src="assets/Tezza-8584.jpg" alt="L'atelier — Color Club Conakry" data-slot-id="atelier">
+    </div>
+    <div class="split-content reveal">
+      <span class="subtitle">L'Atelier</span>
+      <h2>Color Club,<br>Conakry</h2>
+      <div class="divider"></div>
+      <p>Dans les locaux de <strong>Color Club</strong>, maison guinéenne spécialiste de l'upcycling, le kimono prend forme.</p>
+      <p>Patronage minutieux, découpage millimétré, couture d'orfèvre : chaque pièce exige <strong>16 heures de travail</strong> pour devenir une œuvre singulière.</p>
+      <p>Ici, le vêtement devient rituel, célébration du savoir-faire local et hommage au génie africain.</p>
+    </div>
+  </section>
+
+  <!-- Le manifeste ORdures -->
+  <section class="citation">
+    <blockquote class="reveal">
+      «&nbsp;Le kimono NYAMA n'est pas un simple vêtement : il est un <em>statement</em>, une armure symbolique. Sa coupe ample et unisexe célèbre la liberté et transcende les genres.&nbsp;»
+    </blockquote>
+  </section>
+
+  <!-- L'héritage -->
+  <section class="split reverse">
+    <div class="split-img">
+      <img src="assets/IMG_5276.jpg" alt="Kimono NYAMA — L'héritage" data-slot-id="heritage">
+    </div>
+    <div class="split-content reveal">
+      <span class="subtitle">L'Héritage</span>
+      <h2>Une pièce numérotée,<br>conçue pour durer</h2>
+      <div class="divider"></div>
+      <p>NYAMA n'est pas éphémère : <strong>chaque kimono est numéroté</strong>, conçu pour durer et traverser le temps.</p>
+      <p>La capsule incarne une philosophie : sublimer la marge pour en faire le centre, réconcilier héritage et modernité, <em>transformer le rejet en fierté.</em></p>
+      <p>Denim et lépi, cauris et textures, héritage japonais et mémoire africaine — tout concourt à créer une pièce hybride, universelle et profondément enracinée.</p>
+    </div>
+  </section>
+
+
+  <!-- ══ 8. LES 6 PIÈCES ORDURES ══ -->
+  <section class="products-header" style="padding-bottom:2rem">
+    <span class="subtitle reveal">La Collection</span>
+    <h2 class="reveal">Les 6 Pièces <em>ORdures</em></h2>
+    <p class="reveal" style="max-width:560px;margin:.8rem auto 0;font-size:.9rem">Six créations upcyclées, toutes nées du denim guinéen et du lépi artisanal — chaque pièce numérotée, unique par nature.</p>
+  </section>
+  <div class="ordures-pieces">
+
+    <!-- 01 KIMONO -->
+    <div class="ordures-piece reveal">
+      <div class="ordures-piece-img">
+        <img src="assets/IMG_5247.jpg" alt="Kimono ORdures" data-slot-id="piece-01">
+      </div>
+      <div class="ordures-piece-info">
+        <span class="piece-num">Pièce 01</span>
+        <h3>Le Kimono</h3>
+        <p>Denim upcyclé & lépi guinéen teinté à l'indigo. Coupe unisexe ample, deux cauris cousus sur les poches. 16h de travail artisanal par pièce.</p>
+      </div>
+    </div>
+
+    <!-- 02 JEAN -->
+    <div class="ordures-piece reveal">
+      <div class="ordures-piece-img">
+        <img src="assets/kim-fond-brun.jpg" alt="Jean ORdures" data-slot-id="piece-02">
+      </div>
+      <div class="ordures-piece-info">
+        <span class="piece-num">Pièce 02</span>
+        <h3>Le Jean</h3>
+        <p>Denim reconstruit et déconstruit à la main au marché de Madina. Chaque effilochage est voulu, chaque couture raconte un itinéraire.</p>
+      </div>
+    </div>
+
+    <!-- 03 CHEMISE -->
+    <div class="ordures-piece reveal">
+      <div class="ordures-piece-img">
+        <img src="assets/IMG_5223.jpg" alt="Chemise ORdures" data-slot-id="piece-03">
+      </div>
+      <div class="ordures-piece-info">
+        <span class="piece-num">Pièce 03</span>
+        <h3>La Chemise</h3>
+        <p>Coton et fragments de lépi assemblés en patchwork. Coupe oversized inspirée des boubous sahéliens, pensée pour traverser le temps.</p>
+      </div>
+    </div>
+
+    <!-- 04 ROBE -->
+    <div class="ordures-piece reveal">
+      <div class="ordures-piece-img">
+        <img src="assets/IMG_5231.jpg" alt="Robe ORdures" data-slot-id="piece-04">
+      </div>
+      <div class="ordures-piece-info">
+        <span class="piece-num">Pièce 04</span>
+        <h3>La Robe</h3>
+        <p>Silhouette longue et fluide, alliance de denim souple et de lépi indigo. Fente latérale, finitions cauris. Une pièce maîtresse pour celles qui portent leur histoire.</p>
+      </div>
+    </div>
+
+    <!-- 05 CARGO -->
+    <div class="ordures-piece reveal">
+      <div class="ordures-piece-img">
+        <img src="assets/IMG_5271.jpg" alt="Cargo ORdures" data-slot-id="piece-05">
+      </div>
+      <div class="ordures-piece-info">
+        <span class="piece-num">Pièce 05</span>
+        <h3>Le Cargo</h3>
+        <p>Denim upcyclé déconstruit, multiples poches plaquées. Coupe ample et fonctionnelle, renforts en lépi sur les coutures. Un pantalon taillé pour traverser les frontières.</p>
+      </div>
+    </div>
+
+    <!-- 06 TOTBAG -->
+    <div class="ordures-piece reveal">
+      <div class="ordures-piece-img">
+        <img src="assets/IMG_2663.jpg" alt="Totbag NYAMA" data-slot-id="piece-06">
+      </div>
+      <div class="ordures-piece-info">
+        <span class="piece-num">Pièce 06</span>
+        <h3>Le Totbag</h3>
+        <p>Toile de coton robuste, anses renforcées. Sérigraphie du symbole <em>fu</em> Komo au recto. Un objet du quotidien élevé au rang d'étendard.</p>
+      </div>
+    </div>
+
+  </div><!-- /ordures-pieces -->
+
+
+  <!-- ══ 9. CHIFFRES CLÉS ══ -->
+  <div class="stats reveal">
+    <div class="stat">
+      <span class="stat-num">2023</span>
+      <span class="stat-label">Fondée à Paris</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">16h</span>
+      <span class="stat-label">De travail par kimono</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">4</span>
+      <span class="stat-label">Tee-shirts Le Courrier</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Upcyclé & artisanal</span>
+    </div>
+  </div>
+
+
+  <!-- ══ 10. GALERIE ÉDITORIALE ══ -->
+  <section style="padding: 4rem 0 0">
+    <div class="container" style="padding-bottom:2rem">
+      <span class="subtitle reveal">Éditorial</span>
+      <h2 class="reveal">La Collection ORdures</h2>
+      <p class="reveal" style="margin-top:.8rem;max-width:520px;font-size:.88rem">Photographié à Dakar par <strong>Tezza</strong>. Le kimono et la robe denim upcyclés, portés au bord de l'Atlantique.</p>
+    </div>
+  </section>
+  <div class="gallery">
+    <div class="gallery-item tall">
+      <img src="assets/Tezza-0473.jpg" alt="Editorial NYAMA 2026" data-slot-id="galerie-1">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/IMG_5246.jpg" alt="Editorial NYAMA 2026" data-slot-id="galerie-2">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Tezza-8023.jpg" alt="Editorial NYAMA 2026" data-slot-id="galerie-3">
+    </div>
+    <div class="gallery-item wide">
+      <img src="assets/IMG_5251.jpg" alt="Editorial NYAMA 2026" data-slot-id="galerie-4">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/kim-assis.jpg" alt="Kimono NYAMA assis" data-slot-id="galerie-5">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/Tezza-3904.jpg" alt="Editorial NYAMA 2026" data-slot-id="galerie-6">
+    </div>
+    <div class="gallery-item">
+      <img src="assets/IMG_5225.jpg" alt="Editorial NYAMA 2026" data-slot-id="galerie-7">
+    </div>
+  </div>
+
+
+  <!-- ══ 11. CLOSING / CONTACT ══ -->
+  <section class="closing" id="contact">
+    <div class="closing-logo">
+      <svg viewBox="0 0 200 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 8 L192 148 L8 148 Z" stroke="#F5EAD4" stroke-width="1.5" fill="none"/>
+        <line x1="100" y1="8" x2="100" y2="148" stroke="#F5EAD4" stroke-width="9"/>
+        <line x1="78" y1="90" x2="122" y2="90" stroke="#F5EAD4" stroke-width="9"/>
+        <line x1="30" y1="72" x2="78" y2="148" stroke="#F5EAD4" stroke-width="11"/>
+        <line x1="30" y1="148" x2="78" y2="72" stroke="#F5EAD4" stroke-width="11"/>
+        <line x1="122" y1="72" x2="170" y2="148" stroke="#F5EAD4" stroke-width="11"/>
+        <line x1="122" y1="148" x2="170" y2="72" stroke="#F5EAD4" stroke-width="11"/>
+      </svg>
+    </div>
+    <h2 class="reveal">REJOIGNEZ<br>L'AVENTURE</h2>
+    <p class="reveal">Pour toute demande presse, partenariat ou collaboration, contactez-nous.</p>
+    <div class="contact-grid reveal">
+      <div class="contact-block">
+        <p class="label">Presse &amp; Relations</p>
+        <p class="value">contact@nyama.fr</p>
+      </div>
+      <div class="contact-block">
+        <p class="label">Instagram</p>
+        <p class="value">@nyama.off</p>
+      </div>
+      <div class="contact-block">
+        <p class="label">Basé à</p>
+        <p class="value">Paris, France</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <span class="footer-left">© 2026 NYAMA — Tous droits réservés</span>
+    <span class="footer-right">Sobriété &nbsp;·&nbsp; Fierté &nbsp;·&nbsp; Héritage</span>
+  </footer>
+
+
+  <div id="cart-drawer" class="hidden" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script src="nav.js"></script>
+  <script>initNavAuth();</script>
+
+  <script>
+    // Appliquer les images choisies dans le picker
+    (function() {
+      try {
+        const a = JSON.parse(localStorage.getItem('nyama_picker') || '{}');
+        document.querySelectorAll('img[data-slot-id]').forEach(img => {
+          const src = a[img.dataset.slotId];
+          if (src) img.src = src;
+        });
+      } catch {}
+    })();
+
+    // Reveal au scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

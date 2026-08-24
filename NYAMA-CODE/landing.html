@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYAMA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --c0: #080604;
+      --c1: #231713;
+      --c2: #2D1300;
+      --or: #C18553;
+      --bg: #F5EAD4;
+      --ft: 'Playfair Display', 'Didot', Georgia, serif;
+      --fb: 'Alata', sans-serif;
+      --ease: cubic-bezier(.19,1,.22,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--c0);
+      color: var(--bg);
+      font-family: var(--fb);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ─── GRAIN ─────────────────────────────────────────── */
+    .grain {
+      position: fixed;
+      inset: -50%;
+      width: 200%; height: 200%;
+      pointer-events: none;
+      z-index: 8000;
+      opacity: .045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+      animation: grain 1.4s steps(8) infinite;
+    }
+    @keyframes grain {
+      0%   { transform: translate(0,0) }
+      12%  { transform: translate(-3%,-5%) }
+      25%  { transform: translate(5%, 2%) }
+      37%  { transform: translate(-2%, 6%) }
+      50%  { transform: translate(4%,-3%) }
+      62%  { transform: translate(-5%, 2%) }
+      75%  { transform: translate(2%,-6%) }
+      87%  { transform: translate(-4%, 4%) }
+    }
+
+    /* ─── CURSOR ─────────────────────────────────────────── */
+    .cur-dot {
+      position: fixed;
+      top: 0; left: 0;
+      width: 7px; height: 7px;
+      background: var(--bg);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+      transition: transform .05s, width .3s var(--ease), height .3s var(--ease);
+    }
+    .cur-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 44px; height: 44px;
+      border: 1px solid rgba(245,234,212,.35);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      mix-blend-mode: difference;
+      transform: translate(-50%, -50%);
+      transition: width .4s var(--ease), height .4s var(--ease), border-color .4s, opacity .4s;
+    }
+    .cur-ring.big   { width: 72px; height: 72px; border-color: rgba(193,133,83,.6); }
+    .cur-ring.small { width: 14px; height: 14px; }
+
+    /* ─── PROGRESS LINE ──────────────────────────────────── */
+    #prog {
+      position: fixed;
+      left: 0; top: 0;
+      width: 0%; height: 1px;
+      background: var(--or);
+      z-index: 7999;
+      pointer-events: none;
+      transition: width .1s linear;
+    }
+
+    /* ─── NAV ────────────────────────────────────────────── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 32px 52px;
+      z-index: 700;
+      transition: opacity .5s;
+    }
+    #nav.hide { opacity: 0; pointer-events: none; }
+    .nav-logo {
+      font-family: var(--ft);
+      font-size: 17px;
+      letter-spacing: 10px;
+      color: var(--bg);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-r { display: flex; gap: 36px; }
+    .nav-r a {
+      font-size: 10px;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: rgba(245,234,212,.45);
+      text-decoration: none;
+      transition: color .3s;
+    }
+    .nav-r a:hover { color: var(--or); }
+
+    /* ─── CHAPTER LABEL ──────────────────────────────────── */
+    #chap-lbl {
+      position: fixed;
+      bottom: 36px;
+      left: 52px;
+      font-size: .6rem;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: rgba(245,234,212,.22);
+      z-index: 700;
+      transition: color .5s;
+    }
+    #scroll-num {
+      position: fixed;
+      bottom: 36px;
+      right: 52px;
+      font-size: .6rem;
+      letter-spacing: .3em;
+      color: rgba(245,234,212,.18);
+      z-index: 700;
+      font-family: var(--ft);
+    }
+
+    /* ─── REVEAL SYSTEM ──────────────────────────────────── */
+    /* Line-by-line reveal: overflow:hidden wrapper + inner translates up */
+    .rl {
+      display: block;
+      overflow: hidden;
+      line-height: 1.05;
+    }
+    .rl > span {
+      display: block;
+      transform: translateY(104%);
+      transition: transform 1.05s var(--ease);
+    }
+    .trig .rl > span { transform: translateY(0); }
+    .rl:nth-child(2) > span { transition-delay: .09s; }
+    .rl:nth-child(3) > span { transition-delay: .18s; }
+    .rl:nth-child(4) > span { transition-delay: .27s; }
+    .rl:nth-child(5) > span { transition-delay: .36s; }
+
+    /* Fade reveal for body text */
+    .rf {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 1s ease, transform 1s var(--ease);
+    }
+    .trig .rf { opacity: 1; transform: none; }
+    .rf.d1 { transition-delay: .15s; }
+    .rf.d2 { transition-delay: .30s; }
+    .rf.d3 { transition-delay: .45s; }
+    .rf.d4 { transition-delay: .60s; }
+
+    /* Scale reveal for images */
+    .ri-wrap { overflow: hidden; }
+    .ri-wrap img {
+      transform: scale(1.08);
+      transition: transform 1.4s var(--ease);
+    }
+    .trig .ri-wrap img { transform: scale(1); }
+
+    /* ═══════════════════════════════════════════════
+       S0 — INTRO
+    ═══════════════════════════════════════════════ */
+    #s0 {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: var(--c0);
+    }
+    .intro-mark {
+      width: 90px;
+      opacity: 0;
+      animation: fadeUp .9s var(--ease) .3s forwards;
+    }
+    .intro-mark path, .intro-mark line {
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      animation: draw 2s var(--ease) .5s forwards;
+    }
+    @keyframes draw    { to { stroke-dashoffset: 0; } }
+    @keyframes fadeUp  {
+      from { opacity:0; transform: translateY(14px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    .intro-name {
+      font-family: var(--ft);
+      font-size: clamp(6rem, 18vw, 18rem);
+      letter-spacing: .22em;
+      line-height: 1;
+      color: var(--bg);
+      margin-top: 1.6rem;
+      overflow: hidden;
+    }
+    .intro-name span {
+      display: block;
+      transform: translateY(100%);
+      animation: slideUp 1s var(--ease) 1.2s forwards;
+    }
+    @keyframes slideUp {
+      to { transform: translateY(0); }
+    }
+
+    .intro-sub {
+      font-family: var(--ft);
+      font-style: italic;
+      font-size: clamp(.85rem,1.3vw,1.1rem);
+      color: var(--or);
+      letter-spacing: .1em;
+      margin-top: .9rem;
+      opacity: 0;
+      animation: fadeUp .8s ease 2s forwards;
+    }
+
+    .scroll-arrow {
+      position: absolute;
+      bottom: 3.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: fadeUp .7s ease 2.6s forwards;
+      cursor: none;
+    }
+    .scroll-arrow span {
+      font-size: .58rem;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: rgba(245,234,212,.25);
+    }
+    .arrow-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--or), transparent);
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: .4; transform: scaleY(.6); }
+      50%      { opacity: 1;  transform: scaleY(1); }
+    }
+
+    /* ═══════════════════════════════════════════════
+       S1 — SENS (full-screen text statement)
+    ═══════════════════════════════════════════════ */
+    #s1 {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 10vw;
+      background: var(--c0);
+      position: relative;
+    }
+    .sens-wrap { max-width: 900px; }
+    .sens-eyebrow {
+      font-size: .65rem;
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 3rem;
+    }
+    .sens-title {
+      font-family: var(--ft);
+      font-size: clamp(3rem, 7.5vw, 8rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--bg);
+    }
+    .sens-title em { font-style: italic; color: var(--or); }
+    .sens-body {
+      margin-top: 3rem;
+      max-width: 480px;
+      font-size: .92rem;
+      line-height: 2;
+      color: rgba(245,234,212,.5);
+    }
+    .sens-body strong { color: var(--bg); }
+    /* Vertical rule */
+    #s1::before {
+      content: '';
+      position: absolute;
+      left: calc(10vw - 1px);
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--or), transparent);
+      opacity: .3;
+    }
+
+    /* ═══════════════════════════════════════════════
+       S2 — EDITORIAL (full-bleed image)
+    ═══════════════════════════════════════════════ */
+    #s2 {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+    #s2 img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      transform: scale(1.06);
+      transition: transform 8s linear;
+      will-change: transform;
+    }
+    #s2.in-view img { transform: scale(1); }
+    #s2::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,6,4,.1) 0%,
+        rgba(8,6,4,.0) 40%,
+        rgba(8,6,4,.7) 100%
+      );
+    }
+    .edit-caption {
+      position: absolute;
+      bottom: 5rem;
+      left: 10vw;
+      z-index: 2;
+    }
+    .edit-caption p {
+      font-family: var(--ft);
+      font-style: italic;
+      font-size: clamp(1.4rem, 3.5vw, 3.5rem);
+      color: var(--bg);
+      line-height: 1.2;
+    }
+    .edit-caption small {
+      display: block;
+      margin-top: .8rem;
+      font-size: .62rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--or);
+    }
+
+    /* ═══════════════════════════════════════════════
+       S3 — HISTOIRE (split layout)
+    ═══════════════════════════════════════════════ */
+    #s3 {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--c0);
+    }
+    .hist-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .hist-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform .0s;
+      will-change: transform;
+    }
+    .hist-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent 50%, var(--c0));
+    }
+    .hist-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 8rem 7vw 8rem 5vw;
+    }
+    .hist-num {
+      font-family: var(--ft);
+      font-size: clamp(6rem, 12vw, 14rem);
+      color: rgba(245,234,212,.04);
+      line-height: 1;
+      margin-bottom: -2rem;
+      display: block;
+    }
+    .hist-tag {
+      font-size: .63rem;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 1.8rem;
+    }
+    .hist-h2 {
+      font-family: var(--ft);
+      font-size: clamp(2rem, 3.8vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--bg);
+    }
+    .gold-rule {
+      width: 36px; height: 1px;
+      background: var(--or);
+      margin: 2.2rem 0;
+      display: block;
+    }
+    .hist-p {
+      font-size: .9rem;
+      line-height: 1.95;
+      color: rgba(245,234,212,.55);
+      max-width: 420px;
+    }
+    .hist-p strong { color: var(--bg); }
+    .founders {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+      margin-top: .5rem;
+    }
+    .founder .fn {
+      font-family: var(--ft);
+      font-size: 1.05rem;
+      color: var(--bg);
+      letter-spacing: .03em;
+    }
+    .founder .fr {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-top: .18rem;
+    }
+
+    /* ═══════════════════════════════════════════════
+       S4 — LE SIGNE FU (dark brown, centered logo)
+    ═══════════════════════════════════════════════ */
+    #s4 {
+      min-height: 100vh;
+      background: var(--c2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 5vw;
+      position: relative;
+    }
+    #s4::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 40%, rgba(193,133,83,.06) 0%, transparent 70%);
+    }
+    .signe-mark {
+      width: 160px;
+      position: relative;
+      z-index: 2;
+    }
+    .signe-mark path, .signe-mark line {
+      stroke-dasharray: 2000;
+      stroke-dashoffset: 2000;
+      transition: stroke-dashoffset 1.8s var(--ease);
+    }
+    .trig .signe-mark path,
+    .trig .signe-mark line { stroke-dashoffset: 0; }
+    .signe-label {
+      font-size: .63rem;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-top: 3rem;
+      position: relative; z-index: 2;
+    }
+    .signe-h2 {
+      font-family: var(--ft);
+      font-size: clamp(2rem, 4.5vw, 4rem);
+      font-weight: 400;
+      color: var(--bg);
+      margin-top: .6rem;
+      position: relative; z-index: 2;
+    }
+    .signe-desc-text {
+      max-width: 560px;
+      font-size: .88rem;
+      line-height: 1.9;
+      color: rgba(245,234,212,.45);
+      margin: 1.8rem auto 0;
+      position: relative; z-index: 2;
+    }
+    .signe-desc-text strong { color: rgba(245,234,212,.75); }
+    .pillars {
+      display: flex;
+      gap: 6rem;
+      margin-top: 4rem;
+      position: relative; z-index: 2;
+    }
+    .pillar .pn {
+      font-size: .6rem;
+      letter-spacing: .3em;
+      color: var(--or);
+      display: block;
+      margin-bottom: .5rem;
+    }
+    .pillar h4 {
+      font-family: var(--ft);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--bg);
+      letter-spacing: .04em;
+    }
+    .pillar p {
+      font-size: .73rem;
+      color: rgba(245,234,212,.35);
+      letter-spacing: .1em;
+      margin-top: .25rem;
+    }
+
+    /* ═══════════════════════════════════════════════
+       S5 — CHAPITRE I : LE COURRIER (full-bleed)
+    ═══════════════════════════════════════════════ */
+    #s5 {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+    }
+    #s5 img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      will-change: transform;
+    }
+    #s5::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(8,6,4,.9) 0%,
+        rgba(8,6,4,.35) 50%,
+        rgba(8,6,4,.1) 100%
+      );
+    }
+    .chap-text {
+      position: relative;
+      z-index: 2;
+      padding: 0 10vw 6rem;
+    }
+    .chap-num {
+      font-size: .63rem;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 1.4rem;
+    }
+    .chap-h1 {
+      font-family: var(--ft);
+      font-size: clamp(3.5rem, 9vw, 9rem);
+      font-weight: 400;
+      line-height: .95;
+      color: var(--bg);
+    }
+
+    /* ═══════════════════════════════════════════════
+       S6 — LES TIMBRES (dark, minimal list)
+    ═══════════════════════════════════════════════ */
+    #s6 {
+      min-height: 100vh;
+      background: var(--c0);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 10vw;
+      gap: 6vw;
+    }
+    .timbres-intro .ti-tag {
+      font-size: .63rem;
+      letter-spacing: .36em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-bottom: 2rem;
+    }
+    .timbres-intro h2 {
+      font-family: var(--ft);
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--bg);
+    }
+    .timbres-intro p {
+      margin-top: 2rem;
+      font-size: .9rem;
+      line-height: 1.95;
+      color: rgba(245,234,212,.45);
+      max-width: 380px;
+    }
+    .timbres-intro p strong { color: var(--bg); }
+    .timbres-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: 1px solid rgba(193,133,83,.15);
+    }
+    .timbre-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(193,133,83,.15);
+      gap: 1rem;
+      overflow: hidden;
+    }
+    .timbre-row .tr-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      width: 100%;
+      transform: translateY(100%);
+      transition: transform .85s var(--ease);
+    }
+    .trig .timbre-row .tr-inner { transform: translateY(0); }
+    .timbre-row:nth-child(2) .tr-inner { transition-delay: .08s; }
+    .timbre-row:nth-child(3) .tr-inner { transition-delay: .16s; }
+    .timbre-row:nth-child(4) .tr-inner { transition-delay: .24s; }
+    .tr-name {
+      font-family: var(--ft);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 400;
+      color: var(--bg);
+      letter-spacing: .03em;
+    }
+    .tr-origin {
+      font-size: .62rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--or);
+      text-align: right;
+    }
+    .tr-sub {
+      font-size: .75rem;
+      color: rgba(245,234,212,.35);
+      text-align: right;
+      margin-top: .2rem;
+    }
+
+    /* ═══════════════════════════════════════════════
+       S7 — CHAPITRE II : ORDURES (full-bleed)
+    ═══════════════════════════════════════════════ */
+    #s7 {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    #s7 img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: 60% center;
+      will-change: transform;
+    }
+    #s7::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(8,6,4,.88) 0%,
+        rgba(8,6,4,.4)  50%,
+        rgba(8,6,4,.0)  100%
+      );
+    }
+    .ord-panel {
+      position: relative;
+      z-index: 2;
+      padding: 0 10vw;
+      max-width: 680px;
+    }
+    .ord-panel .chap-num { margin-bottom: 1.4rem; }
+
+    /* ═══════════════════════════════════════════════
+       S8 — MATIÈRE (3-col facts)
+    ═══════════════════════════════════════════════ */
+    #s8 {
+      background: var(--c1);
+      padding: 10rem 10vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4rem;
+      border-top: 1px solid rgba(193,133,83,.1);
+      border-bottom: 1px solid rgba(193,133,83,.1);
+    }
+    .fact { position: relative; padding-top: 2rem; }
+    .fact::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 1px;
+      background: rgba(193,133,83,.25);
+    }
+    .fact-n {
+      font-family: var(--ft);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      color: var(--bg);
+      display: block;
+      line-height: 1;
+    }
+    .fact-unit {
+      font-family: var(--ft);
+      font-size: .45em;
+      vertical-align: super;
+    }
+    .fact-lbl {
+      font-size: .65rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--or);
+      margin-top: .6rem;
+      display: block;
+    }
+    .fact-desc {
+      font-size: .82rem;
+      line-height: 1.8;
+      color: rgba(245,234,212,.38);
+      margin-top: 1rem;
+    }
+
+    /* ═══════════════════════════════════════════════
+       S9 — GALERIE (image strip)
+    ═══════════════════════════════════════════════ */
+    #s9 {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      height: 80vh;
+      overflow: hidden;
+      gap: 3px;
+    }
+    .gal-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .gal-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .0s;
+      will-change: transform;
+    }
+
+    /* ═══════════════════════════════════════════════
+       S10 — CLOSING
+    ═══════════════════════════════════════════════ */
+    #s10 {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 5vw;
+      background: var(--c0);
+      position: relative;
+    }
+    #s10::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 60%, rgba(193,133,83,.05) 0%, transparent 65%);
+    }
+    .clos-pre {
+      font-family: var(--ft);
+      font-style: italic;
+      font-size: clamp(.9rem, 1.4vw, 1.1rem);
+      color: var(--or);
+      letter-spacing: .08em;
+      margin-bottom: 2.4rem;
+    }
+    .clos-name {
+      font-family: var(--ft);
+      font-size: clamp(6rem, 20vw, 20rem);
+      letter-spacing: .2em;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--bg);
+      position: relative; z-index: 2;
+    }
+    .clos-tag {
+      font-size: .65rem;
+      letter-spacing: .42em;
+      text-transform: uppercase;
+      color: rgba(245,234,212,.28);
+      margin-top: 2.5rem;
+      position: relative; z-index: 2;
+    }
+    .clos-btns {
+      display: flex;
+      gap: 1.4rem;
+      margin-top: 4rem;
+      position: relative; z-index: 2;
+    }
+    .btn-g {
+      padding: 16px 48px;
+      background: var(--or);
+      color: var(--c0);
+      font-size: .72rem;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .35s, transform .35s var(--ease);
+      display: inline-block;
+    }
+    .btn-g:hover { background: var(--bg); transform: translateY(-4px); }
+    .btn-o {
+      padding: 16px 48px;
+      border: 1px solid rgba(245,234,212,.22);
+      color: var(--bg);
+      font-size: .72rem;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color .35s, color .35s, transform .35s var(--ease);
+      display: inline-block;
+    }
+    .btn-o:hover { border-color: var(--or); color: var(--or); transform: translateY(-4px); }
+
+    /* ─── FOOTER ─────────────────────────────────────── */
+    footer {
+      padding: 3.2rem 10vw;
+      border-top: 1px solid rgba(193,133,83,.1);
+      display: flex;
+      justify-content: space-between;
+      background: var(--c0);
+    }
+    footer span {
+      font-size: .65rem;
+      letter-spacing: .14em;
+      color: rgba(245,234,212,.18);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 860px) {
+      #nav { padding: 24px 28px; }
+      .nav-r { display: none; }
+      #chap-lbl, #scroll-num { display: none; }
+      #s3 { grid-template-columns: 1fr; }
+      .hist-img { display: none; }
+      .hist-text { padding: 5rem 2rem; }
+      #s6 { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      #s8 { grid-template-columns: 1fr; padding: 5rem 2rem; }
+      #s9 { grid-template-columns: 1fr 1fr; height: 60vh; }
+      #s9 .gal-item:last-child { display: none; }
+      .pillars { gap: 2.5rem; }
+      .clos-btns { flex-direction: column; align-items: center; }
+      #s1::before { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .grain { animation: none; }
+      .arrow-line { animation: none; }
+      * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cur-dot"  id="dot"  aria-hidden="true"></div>
+  <div class="cur-ring" id="ring" aria-hidden="true"></div>
+  <div id="prog" aria-hidden="true"></div>
+
+  <header id="nav">
+    <a href="index.html" class="nav-logo">NYAMA</a>
+    <nav class="nav-r">
+      <a href="book.html">L'Univers</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <div id="chap-lbl" aria-hidden="true">INTRO</div>
+  <div id="scroll-num" aria-hidden="true">01 / 10</div>
+
+
+  <!-- ═══ S0 — INTRO ═══ -->
+  <section id="s0" data-chap="INTRO" data-n="01 / 10">
+    <svg class="intro-mark" viewBox="0 0 200 195" fill="none" aria-label="Logo NYAMA">
+      <path d="M100 8 L192 148 L8 148 Z"  stroke="#F5EAD4" stroke-width="1.4" fill="none"/>
+      <line x1="100" y1="8"   x2="100" y2="148" stroke="#F5EAD4" stroke-width="8"/>
+      <line x1="78"  y1="90"  x2="122" y2="90"  stroke="#F5EAD4" stroke-width="8"/>
+      <line x1="30"  y1="72"  x2="78"  y2="148" stroke="#C18553" stroke-width="10"/>
+      <line x1="30"  y1="148" x2="78"  y2="72"  stroke="#C18553" stroke-width="10"/>
+      <line x1="122" y1="72"  x2="170" y2="148" stroke="#C18553" stroke-width="10"/>
+      <line x1="122" y1="148" x2="170" y2="72"  stroke="#C18553" stroke-width="10"/>
+    </svg>
+    <h1 class="intro-name"><span>NYAMA</span></h1>
+    <p class="intro-sub">Une lettre pour la mémoire…</p>
+    <div class="scroll-arrow" aria-label="Défiler">
+      <span>Défiler</span>
+      <div class="arrow-line"></div>
+    </div>
+  </section>
+
+
+  <!-- ═══ S1 — LE NOM ═══ -->
+  <section id="s1" data-chap="LE NOM" data-n="02 / 10">
+    <div class="sens-wrap trigger-wrap trig">
+      <p class="sens-eyebrow rf">Nyama — n.m.</p>
+      <h2 class="sens-title">
+        <span class="rl"><span>La force vitale</span></span>
+        <span class="rl"><span><em>invisible.</em></span></span>
+      </h2>
+      <p class="sens-body rf d2">
+        En spiritualité mandingue et dogon, le Nyama anime les êtres, les objets et les esprits des ancêtres. En bambara, les <strong>ordures</strong> — avec un proverbe : « Tout se cache sous les ordures, mais l'ordure n'a nulle part où se cacher. »
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ═══ S2 — ÉDITORIAL ═══ -->
+  <section id="s2" data-chap="ÉDITORIAL" data-n="03 / 10">
+    <img src="assets/Tezza-5295.jpg" alt="NYAMA Editorial" id="s2-img">
+    <div class="edit-caption trigger-wrap">
+      <p class="rl"><span>« Trouvez votre nyama,</span></p>
+      <p class="rl"><span>portez votre NYAMA. »</span></p>
+      <small class="rf d2">Paris — 2026</small>
+    </div>
+  </section>
+
+
+  <!-- ═══ S3 — L'HISTOIRE ═══ -->
+  <section id="s3" data-chap="L'HISTOIRE" data-n="04 / 10">
+    <div class="hist-img">
+      <img src="assets/Tezza-0473.jpg" alt="NYAMA — Fondateurs" id="s3-img">
+    </div>
+    <div class="hist-text trigger-wrap">
+      <span class="hist-num rf">2023</span>
+      <span class="hist-tag rf">Notre Histoire</span>
+      <h2 class="hist-h2">
+        <span class="rl"><span>Fondée à Paris</span></span>
+        <span class="rl"><span>par trois voix.</span></span>
+      </h2>
+      <span class="gold-rule rf d2"></span>
+      <div class="founders rf d2">
+        <div class="founder">
+          <p class="fn">Ibrahima Doumbouya</p>
+          <p class="fr">Fondateur</p>
+        </div>
+        <div class="founder">
+          <p class="fn">Marwan Masmoudi</p>
+          <p class="fr">Fondateur</p>
+        </div>
+        <div class="founder">
+          <p class="fn">Gloire Joël Bopossa Samory</p>
+          <p class="fr">Fondateur</p>
+        </div>
+      </div>
+      <span class="gold-rule rf d3"></span>
+      <p class="hist-p rf d3">Pour nous, s'assimiler c'est se nier. <strong>NYAMA propose des pièces sobres et puissantes</strong>, inspirées par l'histoire et un héritage invisible pour s'affirmer avec style.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══ S4 — LE SIGNE FU ═══ -->
+  <section id="s4" data-chap="LE SIGNE FU" data-n="05 / 10">
+    <div class="trigger-wrap" style="display:contents">
+      <svg class="signe-mark" viewBox="0 0 200 195" fill="none" aria-label="Signe Fu">
+        <path d="M100 8 L192 148 L8 148 Z"  stroke="rgba(193,133,83,.45)" stroke-width="1.4" fill="none"/>
+        <line x1="100" y1="8"   x2="100" y2="148" stroke="#F5EAD4" stroke-width="9"/>
+        <line x1="78"  y1="90"  x2="122" y2="90"  stroke="#F5EAD4" stroke-width="9"/>
+        <line x1="30"  y1="72"  x2="78"  y2="148" stroke="#C18553" stroke-width="11"/>
+        <line x1="30"  y1="148" x2="78"  y2="72"  stroke="#C18553" stroke-width="11"/>
+        <line x1="122" y1="72"  x2="170" y2="148" stroke="#C18553" stroke-width="11"/>
+        <line x1="122" y1="148" x2="170" y2="72"  stroke="#C18553" stroke-width="11"/>
+      </svg>
+      <p class="signe-label rf">Notre Symbole</p>
+      <h2 class="signe-h2">
+        <span class="rl"><span>Le Signe <em style="font-style:italic">Fu</em></span></span>
+      </h2>
+      <p class="signe-desc-text rf d2">
+        Le logo incarne le Nyama — mélange de nos valeurs et du signe « fu » issu des 266 signes divins de la confrérie secrète du <strong>Komo</strong>. Trois croix dans un triangle pour l'harmonie, le progrès, la réussite.
+      </p>
+      <div class="pillars rf d3">
+        <div class="pillar">
+          <span class="pn">01</span>
+          <h4>Daminè</h4>
+          <p>Le commencement</p>
+        </div>
+        <div class="pillar">
+          <span class="pn">02</span>
+          <h4>Tyémantyé</h4>
+          <p>Le juste milieu</p>
+        </div>
+        <div class="pillar">
+          <span class="pn">03</span>
+          <h4>Laban</h4>
+          <p>La fin des cycles</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ S5 — CHAPITRE I ═══ -->
+  <section id="s5" data-chap="LE COURRIER" data-n="06 / 10">
+    <img src="assets/Tezza-7337.jpg" alt="Chapitre I — Le Courrier" id="s5-img">
+    <div class="chap-text trigger-wrap">
+      <p class="chap-num rf">Chapitre I</p>
+      <h2 class="chap-h1">
+        <span class="rl"><span>Le</span></span>
+        <span class="rl"><span>Courrier</span></span>
+      </h2>
+    </div>
+  </section>
+
+
+  <!-- ═══ S6 — LES TIMBRES ═══ -->
+  <section id="s6" data-chap="LES TIMBRES" data-n="07 / 10">
+    <div class="timbres-intro trigger-wrap">
+      <p class="ti-tag rf">Le Manifeste</p>
+      <h2>
+        <span class="rl"><span>S'habiller</span></span>
+        <span class="rl"><span>pour exister</span></span>
+      </h2>
+      <p class="rf d2">Une <strong>réappropriation de l'iconographie coloniale africaine</strong>. Le t-shirt comme lettre postale — symbole au centre, timbre sur le dos. À chacun de connecter avec son message.</p>
+    </div>
+    <div class="timbres-list trigger-wrap">
+      <div class="timbre-row">
+        <div class="tr-inner">
+          <span class="tr-name">Donso</span>
+          <div>
+            <p class="tr-origin">Togo · 1947</p>
+            <p class="tr-sub">Le chasseur</p>
+          </div>
+        </div>
+      </div>
+      <div class="timbre-row">
+        <div class="tr-inner">
+          <span class="tr-name">Al Gazel</span>
+          <div>
+            <p class="tr-origin">Tunisie · 1952</p>
+            <p class="tr-sub">La gazelle de l'Atlas</p>
+          </div>
+        </div>
+      </div>
+      <div class="timbre-row">
+        <div class="tr-inner">
+          <span class="tr-name">Mariama</span>
+          <div>
+            <p class="tr-origin">Guinée · 1940</p>
+            <p class="tr-sub">Hommage à la Femme</p>
+          </div>
+        </div>
+      </div>
+      <div class="timbre-row">
+        <div class="tr-inner">
+          <span class="tr-name">Nsimba &amp; Nzuzi</span>
+          <div>
+            <p class="tr-origin">Congo · 1932</p>
+            <p class="tr-sub">Les liens fraternels</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══ S7 — CHAPITRE II ═══ -->
+  <section id="s7" data-chap="ORDURES" data-n="08 / 10">
+    <img src="assets/kim-fond-jean.jpg" alt="Kimono NYAMA — ORdures" id="s7-img">
+    <div class="ord-panel trigger-wrap">
+      <p class="chap-num rf">Chapitre II</p>
+      <h2 class="chap-h1">
+        <span class="rl"><span>ORdures</span></span>
+      </h2>
+      <span class="gold-rule rf d2" style="margin-top:2.5rem"></span>
+      <p class="hist-p rf d2" style="max-width:440px">L'Afrique, premier exportateur de coton brut, est devenue la <strong>principale destination des déchets vestimentaires</strong>. C'est de ce paradoxe que naît le kimono NYAMA.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══ S8 — LES FAITS ═══ -->
+  <section id="s8" data-chap="LA MATIÈRE" data-n="09 / 10">
+    <div class="fact trigger-wrap">
+      <span class="fact-n rf" data-count="16" data-suffix="h">—</span>
+      <span class="fact-lbl rf d1">De travail par kimono</span>
+      <p class="fact-desc rf d2">Chez Color Club à Conakry — patronage, découpage millimétré, couture d'orfèvre.</p>
+    </div>
+    <div class="fact trigger-wrap">
+      <span class="fact-n rf">Denim<span class="fact-unit">&</span></span>
+      <span class="fact-n rf d1">Lépi</span>
+      <span class="fact-lbl rf d2">Deux matières, une pièce</span>
+      <p class="fact-desc rf d3">Denim upcyclé de Madina, lépi guinéen teinté à l'indigo naturel. Deux cauris cousus en poche.</p>
+    </div>
+    <div class="fact trigger-wrap">
+      <span class="fact-n rf" data-count="100" data-suffix="%">—</span>
+      <span class="fact-lbl rf d1">Upcyclé &amp; artisanal</span>
+      <p class="fact-desc rf d2">Chaque kimono est numéroté, conçu pour durer et traverser le temps.</p>
+    </div>
+  </section>
+
+
+  <!-- ═══ S9 — GALERIE ═══ -->
+  <div id="s9" data-chap="GALERIE">
+    <div class="gal-item"><img src="assets/Tezza-3904.jpg" alt="" id="g1"></div>
+    <div class="gal-item"><img src="assets/Tezza-6672.jpg" alt="" id="g2"></div>
+    <div class="gal-item"><img src="assets/Tezza-8584.jpg" alt="" id="g3"></div>
+  </div>
+
+
+  <!-- ═══ S10 — CLOSING ═══ -->
+  <section id="s10" data-chap="FIN" data-n="10 / 10">
+    <div class="trigger-wrap" style="display:contents">
+      <p class="clos-pre rl"><span>Trouvez votre nyama…</span></p>
+      <h2 class="clos-name rl"><span>NYAMA</span></h2>
+      <p class="clos-tag rf d2">SOBRIÉTÉ &nbsp;·&nbsp; FIERTÉ &nbsp;·&nbsp; HÉRITAGE</p>
+      <div class="clos-btns rf d3">
+        <a href="boutique.html" class="btn-g">Explorer la Boutique</a>
+        <a href="book.html"     class="btn-o">Lire le Dossier</a>
+      </div>
+    </div>
+  </section>
+
+
+  <footer>
+    <span>© 2026 NYAMA — Tous droits réservés</span>
+    <span>SOBRIÉTÉ · FIERTÉ · HÉRITAGE</span>
+  </footer>
+
+
+  <script>
+    /* ── CURSOR ──────────────────────────────────────────── */
+    const dot  = document.getElementById('dot');
+    const ring = document.getElementById('ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => ring.classList.add('big'));
+      el.addEventListener('mouseleave', () => ring.classList.remove('big'));
+    });
+
+    (function cursorTick() {
+      dot.style.left  = mx + 'px';
+      dot.style.top   = my + 'px';
+      rx += (mx - rx) * .11;
+      ry += (my - ry) * .11;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(cursorTick);
+    })();
+
+    /* ── PROGRESS + CHAPTER LABEL ────────────────────────── */
+    const prog     = document.getElementById('prog');
+    const chapLbl  = document.getElementById('chap-lbl');
+    const scrollN  = document.getElementById('scroll-num');
+    const sections = [...document.querySelectorAll('[data-chap]')];
+
+    function onScroll() {
+      const h = document.body.scrollHeight - innerHeight;
+      prog.style.width = (scrollY / h * 100) + '%';
+
+      let active = sections[0];
+      sections.forEach(s => {
+        if (s.getBoundingClientRect().top <= innerHeight * .55) active = s;
+      });
+      chapLbl.textContent = active.dataset.chap;
+      if (active.dataset.n) scrollN.textContent = active.dataset.n;
+
+      /* Parallax on full-bleed images */
+      parallaxImg('s2-img', document.getElementById('s2'));
+      parallaxImg('s5-img', document.getElementById('s5'));
+      parallaxImg('s7-img', document.getElementById('s7'));
+      parallaxImg('g1', document.getElementById('g1')?.closest('.gal-item'));
+      parallaxImg('g2', document.getElementById('g2')?.closest('.gal-item'));
+      parallaxImg('g3', document.getElementById('g3')?.closest('.gal-item'));
+      parallaxImg('s3-img', document.getElementById('s3'));
+    }
+
+    function parallaxImg(id, wrap) {
+      const img = document.getElementById(id);
+      if (!img || !wrap) return;
+      const r = wrap.getBoundingClientRect();
+      const p = (innerHeight / 2 - (r.top + r.height / 2)) / innerHeight;
+      img.style.transform = `translateY(${p * 55}px) scale(1.08)`;
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    /* S2 ken burns on enter */
+    const s2obs = new IntersectionObserver(entries => {
+      entries.forEach(e => document.getElementById('s2').classList.toggle('in-view', e.isIntersecting));
+    }, { threshold: .1 });
+    s2obs.observe(document.getElementById('s2'));
+
+    /* ── REVEAL (IntersectionObserver) ───────────────────── */
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('trig');
+          /* Count-up animation for [data-count] */
+          e.target.querySelectorAll('[data-count]').forEach(el => {
+            const target = +el.dataset.count;
+            const suffix = el.dataset.suffix || '';
+            const dur = 1400;
+            const t0  = performance.now();
+            (function tick(now) {
+              const ease = 1 - Math.pow(1 - Math.min((now - t0) / dur, 1), 3);
+              el.textContent = Math.round(ease * target) + suffix;
+              if (now - t0 < dur) requestAnimationFrame(tick);
+            })(t0);
+          });
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: .18, rootMargin: '-4% 0px' });
+
+    document.querySelectorAll('.trigger-wrap').forEach(el => io.observe(el));
+
+    /* First visible section triggers immediately */
+    document.querySelectorAll('#s1 .trigger-wrap, #s10 .trigger-wrap').forEach(el => {
+      const io2 = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) { el.classList.add('trig'); io2.disconnect(); }
+      }, { threshold: .1 });
+      io2.observe(el);
+    });
+
+    onScroll();
+  </script>
+</body>
+</html>
