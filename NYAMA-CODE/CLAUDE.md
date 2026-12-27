@@ -26,12 +26,18 @@ NYAMA-CODE/
 ├── cart.js           — Logique panier complète (localStorage), exposée via window.NyamaCart
 ├── auth.js           — Authentification Supabase + initNavAuth()
 ├── nav.js            — Menu hamburger mobile
-├── nyama_ranks.js    — Système de rangs (logique prête, non branchée dans compte.html)
+├── nyama_ranks.js    — Système de rangs (branché dans compte.html)
 │
 ├── supabase_setup.sql — Schéma BDD (tables: daily_logins, orders, event_attendances)
-├── functions/
-│   └── create-checkout.ts — Edge function Stripe (non déployée)
 └── assets/           — Toutes les images (Tezza-*.jpg, IMG_5*.jpg, kim-*.jpg, *hd.png)
+
+supabase/             — À la racine du dépôt (NON publié sur GitHub Pages)
+├── STRIPE_SETUP.md   — Guide de mise en route du paiement
+├── sql/02_commandes_stripe.sql — Migration table orders pour Stripe
+└── functions/
+    ├── _shared/catalog.ts     — Prix facturés (centimes) — copie serveur de products.js
+    ├── create-checkout/       — Crée la session Stripe Checkout (prix fixés côté serveur)
+    └── stripe-webhook/        — Enregistre la commande dans orders (--no-verify-jwt)
 ```
 
 ---
@@ -107,7 +113,7 @@ Toujours mettre à jour `products.js`.
 **Afficher un prix :**
 - HTML statique : `<p class="prod-price" data-price-id="ordures-kimono">245,00 €</p>` — `cart.js` remplace le texte par le prix de `products.js` au chargement (le texte en dur n'est qu'un secours sans JS).
 - En JS : `NyamaCart.formatPrice('ordures-kimono')` → `"245,00 €"` · `NyamaCart.getPrice(id)` → nombre.
-- ⚠️ Seule copie restante : `functions/create-checkout.ts` (côté serveur, ne peut pas lire products.js) — à synchroniser à la main.
+- ⚠️ Seule copie restante : `supabase/functions/_shared/catalog.ts` (prix facturés, côté serveur) — à modifier EN MÊME TEMPS que products.js, puis redéployer `create-checkout`.
 
 **IDs produits :**
 ```
@@ -162,12 +168,12 @@ kimono  jean  chemise  robe  cargo  totbag
 | Service | Fichier | État |
 |---|---|---|
 | Supabase Auth | auth.js | ✅ Opérationnel |
-| Supabase DB | supabase_setup.sql | ⚠️ Tables créées, jamais remplies (orders, events) |
-| Stripe | checkout.html | 🔴 Non configuré (placeholder) |
+| Supabase DB | supabase_setup.sql + supabase/sql/ | ⚠️ orders rempli par le webhook Stripe (migration 02 à exécuter) ; events : admin via Studio |
+| Stripe | supabase/functions/ + checkout.html | 🟠 Code prêt, à déployer (voir supabase/STRIPE_SETUP.md, puis `STRIPE_ENABLED = true`) |
 | PayPal | checkout.html | 🔴 Non configuré (placeholder) |
 | EmailJS contact | contact.html | 🔴 Non configuré (placeholder) |
 | EmailJS newsletter | index.html | 🔴 Non configuré (placeholder) |
-| Rangs NYAMA | nyama_ranks.js | ⚠️ Logique prête, non branchée |
+| Rangs NYAMA | nyama_ranks.js | ✅ Branché dans compte.html |
 
 ---
 

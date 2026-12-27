@@ -324,7 +324,7 @@
         row.innerHTML = `
           <span class="order-row-id">${date} · N° ${o.id.slice(0, 8).toUpperCase()}</span>
           <span class="order-row-total">${formatEUR(o.total)}</span>
-          <span class="order-row-status">${o.status}</span>`;
+          <span class="order-row-status">${({ paid: 'Payée', completed: 'Payée', shipped: 'Expédiée', delivered: 'Livrée', refunded: 'Remboursée', cancelled: 'Annulée' })[o.status] || o.status}</span>`;
         container.appendChild(row);
       });
       return data;

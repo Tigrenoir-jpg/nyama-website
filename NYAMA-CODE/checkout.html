@@ -78,6 +78,11 @@
       margin-top: .5rem; padding-top: .8rem; border-top: 1px solid var(--gris);
     }
     #empty-cart-msg { font-size: .88rem; color: rgba(245,234,212,.4); }
+    #checkout-notice {
+      max-width: 1100px; margin: 0 auto 2rem; padding: .9rem 1.2rem;
+      border: 1px solid rgba(193,133,83,.35); color: rgba(245,234,212,.8);
+      font-size: .85rem; text-align: center;
+    }
 
     /* ── FORMULAIRE CLIENT ── */
     .payment-col h2 {
@@ -177,6 +182,7 @@
   </div>
 
   <div id="checkout-main">
+    <p id="checkout-notice" role="status" style="display:none">Paiement annulé — votre panier a été conservé.</p>
     <div class="checkout-grid">
 
       <!-- ── RÉSUMÉ ── -->
@@ -292,12 +298,11 @@
     //  CONFIG PAIEMENT — à remplir avec vos credentials
     // ══════════════════════════════════════════════════
 
-    // STRIPE — stripe.com → Developers → API Keys
-    const STRIPE_PUBLISHABLE_KEY = 'VOTRE_CLE_STRIPE_PUBLIABLE'; // pk_live_... ou pk_test_...
-    // Option A : URL de votre Supabase Edge Function pour créer une Checkout Session
-    const STRIPE_CHECKOUT_ENDPOINT = null; // ex: 'https://xyz.supabase.co/functions/v1/create-checkout'
-    // Option B : Stripe Payment Link statique (si pas de Edge Function)
-    const STRIPE_PAYMENT_LINK = null; // ex: 'https://buy.stripe.com/xxxxxx'
+    // STRIPE — passer à true une fois la fonction "create-checkout" déployée
+    // sur Supabase (voir supabase/STRIPE_SETUP.md). Aucune clé à mettre ici :
+    // les clés Stripe restent côté serveur, dans les secrets Supabase.
+    const STRIPE_ENABLED = false;
+    const STRIPE_CHECKOUT_ENDPOINT = SUPABASE_URL + '/functions/v1/create-checkout';
 
     // PAYPAL — developer.paypal.com → My Apps & Credentials
     const PAYPAL_CLIENT_ID = 'VOTRE_PAYPAL_CLIENT_ID';
@@ -374,40 +379,60 @@
     async function stripeCheckout() {
       if (!validateForm()) return;
 
-      if (STRIPE_PAYMENT_LINK) {
-        window.location.href = STRIPE_PAYMENT_LINK;
+      if (!STRIPE_ENABLED) {
+        alert('Le paiement par carte n\'est pas encore disponible.');
         return;
       }
 
-      if (STRIPE_CHECKOUT_ENDPOINT) {
-        const btn = document.getElementById('stripe-checkout-btn');
-        btn.textContent = 'Redirection…';
-        btn.disabled = true;
-        try {
-          const info = getCustomerInfo();
-          const cartItems = entries.map(([pid, qty]) => {
-            const [baseId, size] = pid.split('|');
-            return { id: baseId, size: size || null, qty, price: (PRODUCTS[baseId] || {}).price || 0 };
-          });
-          const res = await fetch(STRIPE_CHECKOUT_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ cartItems, customer: info }),
-          });
-          const { url, error } = await res.json();
-          if (error) throw new Error(error);
-          window.location.href = url;
-        } catch (err) {
-          alert('Erreur Stripe : ' + err.message);
-          btn.textContent = 'Payer par carte bancaire (Stripe)';
-          btn.disabled = false;
-        }
-        return;
+      const btn = document.getElementById('stripe-checkout-btn');
+      const btnHTML = btn.innerHTML;
+      btn.textContent = 'Redirection…';
+      btn.disabled = true;
+      try {
+        // On n'envoie que les IDs, tailles et quantités : le serveur fixe les prix.
+        const cartItems = entries.map(([pid, qty]) => {
+          const [id, size] = pid.split('|');
+          return { id, size: size || null, qty };
+        });
+        // Membre connecté → la commande sera rattachée à son compte ; sinon achat invité.
+        const session = await getSession();
+        const res = await fetch(STRIPE_CHECKOUT_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON,
+            Authorization: 'Bearer ' + (session?.access_token || SUPABASE_ANON),
+          },
+          body: JSON.stringify({ cartItems, customer: getCustomerInfo() }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.url) throw new Error(data.error || 'Paiement indisponible, réessayez plus tard.');
+        window.location.href = data.url;
+      } catch (err) {
+        alert(err.message);
+        btn.innerHTML = btnHTML;
+        btn.disabled = false;
       }
-
-      // Aucune config Stripe — montrer les instructions
-      alert('Stripe non configuré.\n\nPour activer le paiement par carte :\n1. Créez un compte sur stripe.com\n2. Récupérez votre clé publiable (pk_live_...)\n3. Déployez une Supabase Edge Function ou créez un Payment Link\n4. Renseignez les constantes dans checkout.html');
     }
+
+    // ── RETOUR DEPUIS STRIPE ──
+    // ⚠️ Simple affichage : la commande n'est enregistrée que par le webhook Stripe
+    // (côté serveur), jamais à partir de cette URL.
+    (function handleStripeReturn() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('success') === 'true') {
+        NyamaCart.saveCart({});
+        NyamaCart.syncCartUI();
+        document.getElementById('checkout-main').style.display = 'none';
+        document.getElementById('checkout-success').style.display = 'block';
+      } else if (params.get('cancelled') === 'true') {
+        document.getElementById('checkout-notice').style.display = 'block';
+      }
+      // Nettoie l'URL pour qu'un rechargement ne ré-affiche pas le message.
+      if (params.has('success') || params.has('cancelled')) {
+        history.replaceState(null, '', window.location.pathname);
+      }
+    })();
 
     // ── PAYPAL SMART BUTTONS ──
     function initPayPal() {
