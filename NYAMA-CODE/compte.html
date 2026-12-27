@@ -154,6 +154,7 @@
   <nav class="navbar">
     <div class="nav-links">
       <a href="book.html" class="hover-underline">L'Univers</a>
+      <a href="presence.html" class="hover-underline">Notre Présence</a>
       <a href="contact.html" class="hover-underline">Nous Contacter</a>
       <a href="boutique.html" class="hover-underline">Boutique</a>
     </div>
@@ -235,22 +236,29 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="auth.js"></script>
+  <script src="products.js"></script>
   <script src="cart.js"></script>
   <script src="nav.js"></script>
+  <script src="nyama_ranks.js"></script>
 
   <script>
-    const PRODUCTS = {
-      'ordures-kimono':  { name: 'Le Kimono "Tyémantyé"',   price: '245,00 €', href: 'product.html?id=kimono' },
-      'ordures-jean':    { name: 'Le Jean ORdures',          price: '185,00 €', href: 'product.html?id=jean' },
-      'ordures-chemise': { name: 'La Chemise ORdures',       price: '155,00 €', href: 'product.html?id=chemise' },
-      'ordures-robe':    { name: 'La Robe ORdures',          price: '215,00 €', href: 'product.html?id=robe' },
-      'ordures-cargo':   { name: 'Le Cargo ORdures',         price: '195,00 €', href: 'product.html?id=cargo' },
-      'ordures-totbag':  { name: 'Le Totbag ORdures',        price: '65,00 €',  href: 'product.html?id=totbag' },
-      'timbre-congo':    { name: 'Tee-shirt Timbre Congo',   price: '35,00 €',  href: 'boutique.html#timbres' },
-      'timbre-guinee':   { name: 'Tee-shirt Timbre Guinée',  price: '35,00 €',  href: 'boutique.html#timbres' },
-      'timbre-tunisie':  { name: 'Tee-shirt Timbre Tunisie', price: '35,00 €',  href: 'boutique.html#timbres' },
-      'timbre-togo':     { name: 'Tee-shirt Timbre Togo',    price: '35,00 €',  href: 'boutique.html#timbres' },
+    // Noms et prix lus depuis products.js (source unique du catalogue)
+    const PRODUCT_LINKS = {
+      'ordures-kimono':  'product.html?id=kimono',
+      'ordures-jean':    'product.html?id=jean',
+      'ordures-chemise': 'product.html?id=chemise',
+      'ordures-robe':    'product.html?id=robe',
+      'ordures-cargo':   'product.html?id=cargo',
+      'ordures-totbag':  'product.html?id=totbag',
     };
+    const formatEUR = n => Number(n).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+    const PRODUCTS = Object.fromEntries(
+      Object.entries(window.__NYAMA_CART_PRODUCTS || {}).map(([id, p]) => [id, {
+        name: p.name,
+        price: formatEUR(p.price),
+        href: PRODUCT_LINKS[id] || 'boutique.html#timbres',
+      }])
+    );
 
     const WISHLIST_KEY = 'nyama_wishlist';
 
@@ -294,7 +302,72 @@
       document.getElementById('userEmail').textContent = session.user.email;
       initNavAuth();
       renderWishlist();
+      const userId = session.user.id;
+      const orders = await loadOrders(userId);
+      await loadRank(session.user, orders);
     })();
+
+    async function loadOrders(userId) {
+      const container = document.getElementById('orders-content');
+      const { data, error } = await _sb
+        .from('orders')
+        .select('id, total, status, created_at')
+        .eq('user_id', userId)
+        .order('created_at', { ascending: false });
+      if (error) { console.warn('Commandes :', error); return []; }
+      if (!data || !data.length) return [];
+      container.innerHTML = '';
+      data.forEach(o => {
+        const row = document.createElement('div');
+        row.className = 'order-row';
+        const date = new Date(o.created_at).toLocaleDateString('fr-FR');
+        row.innerHTML = `
+          <span class="order-row-id">${date} · N° ${o.id.slice(0, 8).toUpperCase()}</span>
+          <span class="order-row-total">${formatEUR(o.total)}</span>
+          <span class="order-row-status">${o.status}</span>`;
+        container.appendChild(row);
+      });
+      return data;
+    }
+
+    async function countRows(table, userId) {
+      const { count, error } = await _sb
+        .from(table)
+        .select('id', { count: 'exact', head: true })
+        .eq('user_id', userId);
+      if (error) { console.warn(table, error); return 0; }
+      return count || 0;
+    }
+
+    async function loadRank(user, orders) {
+      const R = window.NyamaRanks;
+      if (!R) return;
+      const [logins, events] = await Promise.all([
+        countRows('daily_logins', user.id),
+        countRows('event_attendances', user.id),
+      ]);
+      const months = R.monthsSince(user.created_at);
+      const bd = R.calcBreakdown(months, orders.length, logins, events);
+      const rank = R.getRank(bd.total);
+      const next = R.getNextRank(bd.total);
+
+      const card = document.getElementById('rankCard');
+      card.classList.remove('rank-grade-1', 'rank-grade-2', 'rank-grade-3');
+      card.classList.add('rank-grade-' + rank.level);
+      document.getElementById('rankGradeBadge').textContent = rank.grade;
+      document.getElementById('rankTitle').textContent = rank.title;
+      document.getElementById('rankScore').textContent = bd.total + ' pts';
+      document.getElementById('rbS').textContent = '+' + bd.seniority;
+      document.getElementById('rbL').textContent = '+' + bd.logins;
+      document.getElementById('rbP').textContent = '+' + bd.purchases;
+      document.getElementById('rbE').textContent = '+' + bd.events;
+      document.getElementById('rankNextTxt').textContent = next
+        ? `${next.score - bd.total} pts avant ${next.title}`
+        : 'Rang maximal atteint';
+      requestAnimationFrame(() => {
+        document.getElementById('rankBarFill').style.width = R.getProgress(bd.total) + '%';
+      });
+    }
   </script>
 </body>
 </html>

@@ -29,8 +29,9 @@ alter table public.orders enable row level security;
 
 create policy "user lit ses propres commandes" on public.orders
   for select using (auth.uid() = user_id);
-create policy "insert commande (service)" on public.orders
-  for insert with check (true);
+-- Pas de policy INSERT : seules les fonctions serveur (clé service_role,
+-- ex. webhook Stripe) peuvent créer une commande. Un visiteur ne peut pas
+-- en inventer une depuis le navigateur.
 
 -- 3. Présences aux événements (gérées par l'admin via Studio)
 create table if not exists public.event_attendances (

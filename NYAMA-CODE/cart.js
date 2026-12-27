@@ -61,9 +61,15 @@
     });
   }
 
+  // Vrai pendant le clic qui vient d'ouvrir le panier : évite que ce même
+  // clic, en remontant jusqu'au document, ne le referme aussitôt.
+  let justOpened = false;
+
   function openCartDrawer() {
     const drawer = document.getElementById('cart-drawer');
     if (!drawer) return;
+    justOpened = true;
+    setTimeout(() => { justOpened = false; }, 0);
     drawer.classList.remove('hidden');
     drawer.setAttribute('aria-hidden', 'false');
     renderCartDrawer();
@@ -178,6 +184,9 @@
     const drawer = document.getElementById('cart-drawer');
     if (!drawer) return;
     if (drawer.classList.contains('hidden')) return;
+    if (justOpened) return;
+    // Bouton +/− retiré du DOM par le re-rendu du panier : ce n'est pas un clic extérieur
+    if (!e.target.isConnected) return;
     if (e.target.closest('.cart-trigger')) return;
     if (!drawer.contains(e.target)) closeCartDrawer();
   });

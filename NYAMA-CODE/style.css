@@ -15,13 +15,12 @@
 }
 
 /* ===============================
-   GLOBAL & CURSOR
+   GLOBAL
 =============================== */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    cursor: crosshair; /* Petit détail luxe */
 }
 
 html {
@@ -430,6 +429,22 @@ footer {
     background-color: var(--nyama-black);
     border-top: 1px solid var(--nyama-earth);
 }
+
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+.footer-socials a {
+    color: rgba(245,234,212,.5);
+    text-decoration: none;
+    font-size: .68rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    transition: color .2s;
+}
+.footer-socials a:hover { color: var(--nyama-gold); }
 
 /* ===============================
    CART DRAWER (Boutique)
@@ -894,4 +909,27 @@ footer {
   .story-grid {
     gap: 40px;
   }
+}
+
+/* ===============================
+   ACCESSIBILITÉ
+=============================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 2px solid var(--nyama-gold, #C18553);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
 }

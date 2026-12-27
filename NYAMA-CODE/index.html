@@ -11,6 +11,87 @@
     <meta name="robots" content="index, follow">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ── COLLECTION VEDETTE ── */
+        .featured-section { padding: 6rem 5vw; background: #231713; }
+        .featured-intro { text-align: center; max-width: 640px; margin: 0 auto 3.5rem; }
+        .featured-label {
+            font-size: .65rem; letter-spacing: .28em; text-transform: uppercase;
+            color: #C18553; display: block; margin-bottom: 1rem;
+        }
+        .featured-intro h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 400;
+            letter-spacing: .04em; color: #F5EAD4; margin-bottom: 1rem;
+        }
+        .featured-intro h2 em { font-style: italic; color: #C18553; }
+        .featured-intro p { font-size: .88rem; color: rgba(245,234,212,.55); line-height: 1.85; }
+
+        .featured-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+            max-width: 1280px; margin: 0 auto;
+        }
+        .featured-card { display: block; position: relative; text-decoration: none; color: inherit; background: #1a100d; }
+        .featured-card-img { position: relative; overflow: hidden; aspect-ratio: 3/4; background: #2D1300; }
+        .featured-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,1,.3,1); }
+        .featured-card:hover .featured-card-img img { transform: scale(1.05); }
+        .featured-card .product-badge {
+            position: absolute; top: 1rem; left: 1rem; font-size: .6rem;
+            letter-spacing: .15em; text-transform: uppercase; color: #F5EAD4;
+            background: rgba(35,23,19,.6); padding: .3rem .7rem;
+        }
+        .featured-card-info { padding: 1.2rem 1.4rem 1.6rem; }
+        .featured-card-info .prod-origin {
+            font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+            color: rgba(245,234,212,.4); display: block; margin-bottom: .5rem;
+        }
+        .featured-card-info h3 {
+            font-family: 'Playfair Display', Georgia, serif; font-size: 1.15rem;
+            font-weight: 400; color: #F5EAD4; margin-bottom: .4rem;
+        }
+        .featured-card-info .prod-price { font-size: .85rem; color: #C18553; }
+
+        .featured-cta { text-align: center; margin-top: 3rem; }
+        .btn-outline-gold {
+            display: inline-block; padding: .85rem 2.5rem; background: transparent;
+            border: 1px solid rgba(193,133,83,.5); color: #F5EAD4;
+            font-family: 'Alata', sans-serif; font-size: .68rem; letter-spacing: .2em;
+            text-transform: uppercase; text-decoration: none;
+            transition: background .25s, border-color .25s, color .25s;
+        }
+        .btn-outline-gold:hover { background: #C18553; border-color: #C18553; color: #231713; }
+
+        /* ── MANIFESTE TEASER ── */
+        .manifesto-teaser {
+            display: grid; grid-template-columns: 1fr 1fr;
+            border-top: 1px solid rgba(193,133,83,.15); border-bottom: 1px solid rgba(193,133,83,.15);
+        }
+        .manifesto-teaser-image { position: relative; overflow: hidden; min-height: 55vh; }
+        .manifesto-teaser-image img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+        .manifesto-teaser-text {
+            padding: 5rem 4.5rem; display: flex; flex-direction: column;
+            justify-content: center; background: #2D1300;
+        }
+        .manifesto-teaser-text h2 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1.6rem, 2.8vw, 2.2rem); font-weight: 400;
+            color: #F5EAD4; margin-bottom: 1.2rem; line-height: 1.2;
+        }
+        .manifesto-teaser-text h2 em { font-style: italic; color: #C18553; }
+        .manifesto-teaser-text p { font-size: .92rem; color: rgba(245,234,212,.65); line-height: 1.9; margin-bottom: 1.3rem; }
+        .manifesto-teaser-text p.manifesto-em {
+            font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+            font-size: 1.1rem; color: rgba(245,234,212,.85);
+        }
+
+        @media (max-width: 900px) {
+            .featured-grid { grid-template-columns: 1fr; gap: 1px; }
+            .featured-section { padding: 4rem 24px; }
+            .manifesto-teaser { grid-template-columns: 1fr; }
+            .manifesto-teaser-image { min-height: 60vw; }
+            .manifesto-teaser-text { padding: 3.5rem 24px; }
+        }
+    </style>
 </head>
 <body class="page-index">
     <nav class="navbar">
@@ -53,6 +134,67 @@
             </div>
         </div>
     </header>
+
+    <!-- ── COLLECTION VEDETTE ── -->
+    <section class="featured-section">
+        <div class="featured-intro reveal">
+            <span class="featured-label">La collection</span>
+            <h2>ORdures <em>&amp;</em> Timbres</h2>
+            <p>Denim upcyclé & lépi guinéen teinté à l'indigo, timbres postaux réinterprétés — dix pièces numérotées, assemblées à la main à Conakry.</p>
+        </div>
+        <div class="featured-grid">
+            <a href="product.html?id=kimono" class="featured-card reveal">
+                <div class="featured-card-img">
+                    <img src="assets/IMG_5247.jpg" alt="Kimono Patchwork Tyémantyé" loading="lazy">
+                    <span class="product-badge">Pièce 01</span>
+                </div>
+                <div class="featured-card-info">
+                    <span class="prod-origin">Denim recyclé & Lépi de Guinée</span>
+                    <h3>Le Kimono "Tyémantyé"</h3>
+                    <p class="prod-price">245,00 €</p>
+                </div>
+            </a>
+            <a href="product.html?id=jean" class="featured-card reveal">
+                <div class="featured-card-img">
+                    <img src="assets/kim-fond-brun.jpg" alt="Jean ORdures" loading="lazy">
+                    <span class="product-badge">Pièce 02</span>
+                </div>
+                <div class="featured-card-info">
+                    <span class="prod-origin">Denim reconstruit, coutures à la main</span>
+                    <h3>Le Jean ORdures</h3>
+                    <p class="prod-price">185,00 €</p>
+                </div>
+            </a>
+            <a href="boutique.html#timbres" class="featured-card reveal">
+                <div class="featured-card-img">
+                    <img src="assets/CONGO_001.png" alt="Timbre Congo" loading="lazy">
+                    <span class="product-badge">Timbres</span>
+                </div>
+                <div class="featured-card-info">
+                    <span class="prod-origin">Tee-shirt — Coton 100%</span>
+                    <h3>Timbre Congo</h3>
+                    <p class="prod-price">35,00 €</p>
+                </div>
+            </a>
+        </div>
+        <div class="featured-cta reveal">
+            <a href="boutique.html" class="btn-outline-gold">Voir toute la boutique</a>
+        </div>
+    </section>
+
+    <!-- ── MANIFESTE TEASER ── -->
+    <section class="manifesto-teaser">
+        <div class="manifesto-teaser-image reveal">
+            <img src="assets/kim-volant.jpg" alt="NYAMA — Le Kimono Tyémantyé" loading="lazy">
+        </div>
+        <div class="manifesto-teaser-text reveal">
+            <span class="featured-label">Notre histoire · Paris × Conakry</span>
+            <h2>S'habiller pour <em>exister</em></h2>
+            <p>Trop souvent, nos styles et nos identités complexes sont assimilés ou méprisés. Mais nous sommes fiers de nos origines, de notre histoire et de notre héritage. Pour nous, s'assimiler, c'est se cacher.</p>
+            <p class="manifesto-em">Nous ne faisons pas des vêtements. Nous fabriquons des déclarations. Chaque pièce est un acte politique doux — celui de porter son origine sans s'en excuser.</p>
+            <a href="univers.html" class="btn-outline-gold">Lire le manifeste</a>
+        </div>
+    </section>
 
     <!-- ── NEWSLETTER ── -->
     <section id="newsletter-section" style="
@@ -104,6 +246,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
     <script src="auth.js"></script>
+    <script src="products.js"></script>
     <script src="cart.js"></script>
     <script src="nav.js"></script>
     <script>initNavAuth();</script>

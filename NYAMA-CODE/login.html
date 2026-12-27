@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NYAMA | Accès Membres</title>
   <link href="https://fonts.googleapis.com/css2?family=Alata&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
@@ -252,20 +253,19 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
   <script src="auth.js"></script>
   <script>
+    // Récupérer la page d'origine pour la redirection post-login.
+    // Sécurité : on n'accepte qu'une page locale du site (ex: "compte.html"
+    // ou "product.html?id=kimono"), jamais une URL externe ni "javascript:".
+    function getRedirectTarget() {
+      const from = new URLSearchParams(window.location.search).get('from') || '';
+      return /^[a-z0-9_-]+\.html(\?[a-z0-9=&_-]*)?$/i.test(from) ? from : 'boutique.html';
+    }
+
     // Si déjà connecté, rediriger directement
     (async () => {
       const session = await getSession();
-      if (session) {
-        const params = new URLSearchParams(window.location.search);
-        window.location.href = params.get('from') || 'boutique.html';
-      }
+      if (session) window.location.href = getRedirectTarget();
     })();
-
-    // Récupérer la page d'origine pour la redirection post-login
-    function getRedirectTarget() {
-      const params = new URLSearchParams(window.location.search);
-      return params.get('from') || 'boutique.html';
-    }
 
     // Onglets
     function switchTab(tab) {

@@ -20,11 +20,11 @@
     // Récupère les liens de navigation de la page courante
     const currentPage = window.location.pathname.split('/').pop() || 'index.html';
     const links = [
-      { href: 'boutique.html',  label: 'La Boutique' },
       { href: 'book.html',      label: "L'Univers" },
       { href: 'presence.html',  label: 'Notre Présence' },
-      { href: 'capsule.html',   label: 'Le Courrier' },
       { href: 'contact.html',   label: 'Nous Contacter' },
+      { href: 'boutique.html',  label: 'La Boutique' },
+      { href: 'capsule.html',   label: 'Le Courrier' },
       { href: 'login.html',     label: 'Connexion' },
     ];
 
