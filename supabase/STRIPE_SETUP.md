@@ -37,10 +37,14 @@ supabase link --project-ref lrnogxztrztotelfcveo
 
 ## 3. Base de données
 
-Supabase Dashboard → SQL Editor → New query → coller le contenu de
-`supabase/sql/02_commandes_stripe.sql` → **Run**.
+Supabase Dashboard → SQL Editor → exécuter, dans l'ordre (New query → coller → **Run**) :
 
-(Ce script ferme aussi l'ancienne faille sur `orders`.)
+1. `NYAMA-CODE/supabase_setup.sql`
+2. `supabase/sql/02_commandes_stripe.sql` (ferme aussi l'ancienne faille sur `orders`)
+3. `supabase/sql/03_formulaires.sql`
+4. `supabase/sql/04_droits_api.sql` (droits d'accès de l'API, indispensables sur un projet récent)
+
+✅ Déjà fait sur le projet `lrnogxztrztotelfcveo` (27/12/2026).
 
 ## 4. Secrets (première partie)
 

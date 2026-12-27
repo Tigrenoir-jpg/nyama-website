@@ -36,6 +36,7 @@ supabase/             — À la racine du dépôt (NON publié sur GitHub Pages)
 ├── STRIPE_SETUP.md   — Guide de mise en route du paiement
 ├── sql/02_commandes_stripe.sql — Migration table orders pour Stripe
 ├── sql/03_formulaires.sql      — Tables contact_messages + newsletter_subscribers
+├── sql/04_droits_api.sql       — GRANT minimum pour l'API (nouvelle table = ajouter son GRANT ici)
 └── functions/
     ├── _shared/catalog.ts     — Prix facturés (centimes) — copie serveur de products.js
     ├── create-checkout/       — Crée la session Stripe Checkout (prix fixés côté serveur)
