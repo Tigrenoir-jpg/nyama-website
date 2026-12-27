@@ -223,7 +223,11 @@
                 onmouseover="this.style.background='#C18553';this.style.color='#231713'"
                 onmouseout="this.style.background='transparent';this.style.color='#F5EAD4'"
             >S'inscrire</button>
+            <!-- Anti-spam : champ invisible, seuls les robots le remplissent -->
+            <input type="text" name="site_web" id="newsletter-hp" tabindex="-1" autocomplete="off" aria-hidden="true"
+                   style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
         </form>
+        <p id="newsletter-error" role="alert" style="display:none;margin-top:1.2rem;font-size:.82rem;color:rgba(245,234,212,.75);letter-spacing:.04em;"></p>
         <p id="newsletter-success" style="display:none;margin-top:1.2rem;font-size:.82rem;color:#C18553;letter-spacing:.08em;">✦ Vous êtes inscrit — bienvenue dans l'univers NYAMA.</p>
         <p style="margin-top:1.5rem;font-size:.65rem;color:rgba(245,234,212,.2);letter-spacing:.08em;">Pas de spam. Désabonnement possible à tout moment.</p>
     </section>
@@ -249,6 +253,7 @@
     <script src="products.js"></script>
     <script src="cart.js"></script>
     <script src="nav.js"></script>
+    <script src="nyama-forms.js"></script>
     <script>initNavAuth();</script>
     <script>
         // 1. Reveal au scroll
@@ -278,28 +283,40 @@
             });
         });
 
-        // 3. Newsletter — envoie l'email via EmailJS (mêmes credentials que contact.html)
+        // 3. Newsletter — inscription enregistrée dans Supabase (+ email EmailJS si configuré, voir nyama-forms.js)
         document.getElementById('newsletter-form').addEventListener('submit', async function(e) {
             e.preventDefault();
+            const form = this;
             const email = document.getElementById('newsletter-email').value.trim();
-            if (!email) return;
             const btn = document.getElementById('newsletter-btn');
+            const errorEl = document.getElementById('newsletter-error');
+            errorEl.style.display = 'none';
+
+            const showSuccess = () => {
+                form.style.display = 'none';
+                document.getElementById('newsletter-success').style.display = 'block';
+            };
+            // Robot détecté (champ invisible rempli) : on fait comme si, sans rien enregistrer.
+            if (document.getElementById('newsletter-hp').value) return showSuccess();
+
+            if (!NyamaForms.EMAIL_RE.test(email)) {
+                errorEl.textContent = 'Adresse e-mail invalide.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            const btnText = btn.textContent;
             btn.textContent = '…';
             btn.disabled = true;
-
-            // Stocker localement même sans EmailJS configuré
-            const subs = JSON.parse(localStorage.getItem('nyama_newsletter') || '[]');
-            if (!subs.includes(email)) { subs.push(email); localStorage.setItem('nyama_newsletter', JSON.stringify(subs)); }
-
-            // Envoyer via EmailJS si configuré (réutilise les mêmes identifiants)
             try {
-                if (typeof emailjs !== 'undefined') {
-                    await emailjs.send('VOTRE_SERVICE_ID', 'VOTRE_TEMPLATE_NEWSLETTER', { subscriber_email: email });
-                }
-            } catch(err) { console.warn('EmailJS newsletter:', err); }
-
-            this.style.display = 'none';
-            document.getElementById('newsletter-success').style.display = 'block';
+                await NyamaForms.subscribe(email);
+                showSuccess();
+            } catch (err) {
+                errorEl.textContent = "L'inscription a échoué. Réessayez dans un instant.";
+                errorEl.style.display = 'block';
+                btn.textContent = btnText;
+                btn.disabled = false;
+            }
         });
     </script>
 </body>

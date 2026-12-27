@@ -22,6 +22,7 @@ const SITE_URL = (Deno.env.get('SITE_URL') ?? '').replace(/\/+$/, '');
 const ALLOWED_ORIGIN = SITE_URL ? new URL(SITE_URL).origin : '';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
+// Clé publique : variable fournie par Supabase, sinon celle envoyée par le site (en-tête apikey).
 const SUPABASE_ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
 
 class HttpError extends Error {
@@ -77,8 +78,9 @@ function parseCart(raw: unknown): CartItem[] {
 /** Renvoie l'id du membre connecté (JWT Supabase valide), sinon null (achat invité). */
 async function getUserId(req: Request): Promise<string | null> {
   const auth = req.headers.get('Authorization');
-  if (!auth) return null;
-  const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+  if (!auth?.startsWith('Bearer ')) return null;
+  const key = SUPABASE_ANON_KEY || req.headers.get('apikey') || '';
+  const sb = createClient(SUPABASE_URL, key, {
     global: { headers: { Authorization: auth } },
     auth: { persistSession: false },
   });

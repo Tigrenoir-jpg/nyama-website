@@ -26,6 +26,7 @@ NYAMA-CODE/
 ├── cart.js           — Logique panier complète (localStorage), exposée via window.NyamaCart
 ├── auth.js           — Authentification Supabase + initNavAuth()
 ├── nav.js            — Menu hamburger mobile
+├── nyama-forms.js    — Contact + newsletter (Supabase + EmailJS facultatif), window.NyamaForms — config EmailJS ICI
 ├── nyama_ranks.js    — Système de rangs (branché dans compte.html)
 │
 ├── supabase_setup.sql — Schéma BDD (tables: daily_logins, orders, event_attendances)
@@ -34,6 +35,7 @@ NYAMA-CODE/
 supabase/             — À la racine du dépôt (NON publié sur GitHub Pages)
 ├── STRIPE_SETUP.md   — Guide de mise en route du paiement
 ├── sql/02_commandes_stripe.sql — Migration table orders pour Stripe
+├── sql/03_formulaires.sql      — Tables contact_messages + newsletter_subscribers
 └── functions/
     ├── _shared/catalog.ts     — Prix facturés (centimes) — copie serveur de products.js
     ├── create-checkout/       — Crée la session Stripe Checkout (prix fixés côté serveur)
@@ -99,6 +101,10 @@ Toute page avec panier doit avoir ce div dans le body :
 <div id="cart-drawer" class="hidden" aria-hidden="true"></div>
 ```
 
+### Formulaires (contact, newsletter)
+Charger `nyama-forms.js` APRÈS `auth.js`, puis utiliser `NyamaForms.sendContact({...})` / `NyamaForms.subscribe(email)`.
+Ne jamais afficher « envoyé » si la promesse échoue. Ne plus stocker d'emails dans localStorage.
+
 ### Appel auth requis
 Après les scripts, appeler `initNavAuth()` pour afficher l'état de connexion dans la navbar.
 
@@ -113,7 +119,7 @@ Toujours mettre à jour `products.js`.
 **Afficher un prix :**
 - HTML statique : `<p class="prod-price" data-price-id="ordures-kimono">245,00 €</p>` — `cart.js` remplace le texte par le prix de `products.js` au chargement (le texte en dur n'est qu'un secours sans JS).
 - En JS : `NyamaCart.formatPrice('ordures-kimono')` → `"245,00 €"` · `NyamaCart.getPrice(id)` → nombre.
-- ⚠️ Seule copie restante : `supabase/functions/_shared/catalog.ts` (prix facturés, côté serveur) — à modifier EN MÊME TEMPS que products.js, puis redéployer `create-checkout`.
+- ⚠️ Seule copie restante : `supabase/functions/_shared/catalog.ts` (prix facturés, côté serveur) — à modifier EN MÊME TEMPS que products.js, puis redéployer `create-checkout` (--no-verify-jwt).
 
 **IDs produits :**
 ```
@@ -171,8 +177,8 @@ kimono  jean  chemise  robe  cargo  totbag
 | Supabase DB | supabase_setup.sql + supabase/sql/ | ⚠️ orders rempli par le webhook Stripe (migration 02 à exécuter) ; events : admin via Studio |
 | Stripe | supabase/functions/ + checkout.html | 🟠 Code prêt, à déployer (voir supabase/STRIPE_SETUP.md, puis `STRIPE_ENABLED = true`) |
 | PayPal | checkout.html | 🔴 Non configuré (placeholder) |
-| EmailJS contact | contact.html | 🔴 Non configuré (placeholder) |
-| EmailJS newsletter | index.html | 🔴 Non configuré (placeholder) |
+| Formulaire contact | contact.html + nyama-forms.js | 🟠 Enregistré dans Supabase `contact_messages` (exécuter sql/03) ; EmailJS facultatif pour la notif email |
+| Newsletter | index.html + nyama-forms.js | 🟠 Enregistrée dans Supabase `newsletter_subscribers` (exécuter sql/03) ; EmailJS facultatif |
 | Rangs NYAMA | nyama_ranks.js | ✅ Branché dans compte.html |
 
 ---

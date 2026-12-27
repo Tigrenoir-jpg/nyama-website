@@ -396,13 +396,13 @@
         });
         // Membre connecté → la commande sera rattachée à son compte ; sinon achat invité.
         const session = await getSession();
+        const headers = { 'Content-Type': 'application/json', apikey: SUPABASE_ANON };
+        // La clé publishable (sb_publishable_…) n'est pas un JWT : on n'envoie
+        // "Authorization" que pour un membre connecté (son jeton de session).
+        if (session?.access_token) headers.Authorization = 'Bearer ' + session.access_token;
         const res = await fetch(STRIPE_CHECKOUT_ENDPOINT, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            apikey: SUPABASE_ANON,
-            Authorization: 'Bearer ' + (session?.access_token || SUPABASE_ANON),
-          },
+          headers,
           body: JSON.stringify({ cartItems, customer: getCustomerInfo() }),
         });
         const data = await res.json().catch(() => ({}));

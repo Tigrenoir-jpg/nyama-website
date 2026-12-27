@@ -32,7 +32,7 @@ brew install supabase/tap/supabase
 supabase login
 cd ~/Nyama-code
 supabase init          # répondre "N" aux questions VS Code / Deno ; ne touche pas aux fonctions existantes
-supabase link --project-ref gobzneqijexhjmkhmchx
+supabase link --project-ref lrnogxztrztotelfcveo
 ```
 
 ## 3. Base de données
@@ -57,17 +57,19 @@ Supabase Dashboard → Edge Functions → **Secrets** → ajouter :
 
 ```bash
 cd ~/Nyama-code
-supabase functions deploy create-checkout
+supabase functions deploy create-checkout --no-verify-jwt
 supabase functions deploy stripe-webhook --no-verify-jwt
 ```
 
-`--no-verify-jwt` est **obligatoire** pour le webhook : Stripe n'a pas de compte Supabase.
-Sa sécurité repose sur la signature Stripe (étape 6).
+`--no-verify-jwt` est **obligatoire** pour les deux :
+- **stripe-webhook** : Stripe n'a pas de compte Supabase ; sa sécurité repose sur la signature Stripe (étape 6).
+- **create-checkout** : le site utilise une clé `sb_publishable_…`, qui n'est pas un JWT. La fonction vérifie
+  elle-même le jeton du membre connecté, et n'accepte de toute façon que des produits du catalogue.
 
 ## 6. Webhook Stripe
 
 1. Stripe → Developers → Webhooks → **Add endpoint**
-2. URL : `https://gobzneqijexhjmkhmchx.supabase.co/functions/v1/stripe-webhook`
+2. URL : `https://lrnogxztrztotelfcveo.supabase.co/functions/v1/stripe-webhook`
 3. Événements : `checkout.session.completed` et `checkout.session.async_payment_succeeded`
 4. Créer, puis copier le **Signing secret** (`whsec_...`)
 5. Supabase → Edge Functions → Secrets → ajouter `STRIPE_WEBHOOK_SECRET` = `whsec_...`
@@ -109,4 +111,4 @@ Deux fichiers à modifier, **toujours ensemble** :
 1. `NYAMA-CODE/products.js` (affichage sur le site)
 2. `supabase/functions/_shared/catalog.ts` (montant facturé, en centimes)
 
-Puis redéployer : `supabase functions deploy create-checkout`
+Puis redéployer : `supabase functions deploy create-checkout --no-verify-jwt`

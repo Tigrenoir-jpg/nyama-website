@@ -1,9 +1,10 @@
 // ── SUPABASE CONFIG ────────────────────────────────────────
-// Depuis supabase.com → ton projet → Settings → API
+// Depuis supabase.com → projet "lrnogxztrztotelfcveo" → Project Settings → API Keys
 // SUPABASE_URL  : format https://xxxxxxxxxx.supabase.co
-// SUPABASE_ANON : JWT commençant par eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
-const SUPABASE_URL  = 'https://gobzneqijexhjmkhmchx.supabase.co';
-const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvYnpuZXFpamV4aGpta2htY2h4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgyNjQ5MTAsImV4cCI6MjA5Mzg0MDkxMH0.qE3yL50Wn6y3V8dzez8Sc6LQJwy2J9MkalDKXqkbFhQ';
+// SUPABASE_ANON : clé PUBLIQUE "publishable" (sb_publishable_...) — normal qu'elle soit visible.
+//                 Ne JAMAIS mettre ici la clé "secret" (sb_secret_...) ni "service_role".
+const SUPABASE_URL  = 'https://lrnogxztrztotelfcveo.supabase.co';
+const SUPABASE_ANON = 'sb_publishable_KjZ9Khi0AGekfnZyJP8KnA_kwDieVyn';
 
 const _sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 

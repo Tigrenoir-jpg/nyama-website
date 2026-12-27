@@ -159,6 +159,16 @@
             line-height: 1.8;
         }
 
+        .form-error {
+            display: none;
+            margin-top: 1.2rem;
+            font-size: .82rem;
+            line-height: 1.7;
+            color: rgba(245,234,212,.75);
+            text-align: center;
+        }
+        .form-error a { color: #C18553; }
+
         @media (max-width: 600px) {
             .form-row { grid-template-columns: 1fr; gap: 0; }
         }
@@ -225,7 +235,12 @@
                 <textarea id="message" name="message" placeholder="Décrivez votre demande..." required></textarea>
             </div>
 
+            <!-- Anti-spam : champ invisible, seuls les robots le remplissent -->
+            <input type="text" name="site_web" id="site_web" tabindex="-1" autocomplete="off" aria-hidden="true"
+                   style="position:absolute;left:-10000px;width:1px;height:1px;opacity:0">
+
             <button type="submit" class="btn-contact ripple-btn">Envoyer le message</button>
+            <p class="form-error" id="formError" role="alert"></p>
         </form>
 
         <div class="form-success" id="formSuccess">
@@ -249,19 +264,6 @@
         </div>
     </footer>
 
-    <!-- EmailJS — remplacer les 3 valeurs ci-dessous depuis emailjs.com -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script>
-        // ── EMAILJS CONFIG ──────────────────────────────────────
-        // 1. Créez un compte sur emailjs.com (gratuit jusqu'à 200 emails/mois)
-        // 2. Créez un service (Gmail ou autre) → notez le Service ID
-        // 3. Créez un template avec les variables : {{objet}}, {{prenom}}, {{nom}}, {{from_email}}, {{message}}
-        // 4. Copiez votre Public Key depuis Account → API Keys
-        const EMAILJS_PUBLIC_KEY  = 'VOTRE_PUBLIC_KEY';   // ex: 'user_aBcDeFgHiJ'
-        const EMAILJS_SERVICE_ID  = 'VOTRE_SERVICE_ID';   // ex: 'service_nyama'
-        const EMAILJS_TEMPLATE_ID = 'VOTRE_TEMPLATE_ID';  // ex: 'template_contact'
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-    </script>
     <div id="cart-drawer" class="hidden" aria-hidden="true"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -269,6 +271,7 @@
     <script src="products.js"></script>
     <script src="cart.js"></script>
     <script src="nav.js"></script>
+    <script src="nyama-forms.js"></script>
     <script>initNavAuth();</script>
     <script>
         function reveal() {
@@ -299,22 +302,39 @@
             const email   = document.getElementById('email').value.trim();
             const message = document.getElementById('message').value.trim();
 
-            if (!objet || !prenom || !email || !message) return;
+            const errorEl = document.getElementById('formError');
+            errorEl.style.display = 'none';
 
+            // Le formulaire est en "novalidate" : on affiche nous-mêmes les champs manquants.
+            if (!form.reportValidity()) return;
+            if (!NyamaForms.EMAIL_RE.test(email)) {
+                document.getElementById('email').focus();
+                errorEl.textContent = 'Adresse e-mail invalide.';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            const showSuccess = () => {
+                form.style.display = 'none';
+                document.getElementById('formSuccess').style.display = 'block';
+            };
+
+            // Robot détecté (champ invisible rempli) : on fait comme si, sans rien envoyer.
+            if (document.getElementById('site_web').value) return showSuccess();
+
+            const btnText = submitBtn.textContent;
             submitBtn.textContent = 'Envoi en cours…';
             submitBtn.disabled = true;
 
             try {
-                if (EMAILJS_PUBLIC_KEY !== 'VOTRE_PUBLIC_KEY') {
-                    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                        objet, prenom, nom, from_email: email, message
-                    });
-                }
-                form.style.display = 'none';
-                document.getElementById('formSuccess').style.display = 'block';
+                await NyamaForms.sendContact({ objet, prenom, nom, email, message });
+                showSuccess();
             } catch (err) {
-                console.error('EmailJS error:', err);
-                submitBtn.textContent = 'Erreur — réessayez';
+                // Rien n'a pu partir : on le dit, et on propose l'email direct.
+                const mail = NyamaForms.CONTACT_EMAIL;
+                errorEl.innerHTML = `L'envoi a échoué. Réessayez dans un instant, ou écrivez-nous directement à <a href="mailto:${mail}">${mail}</a>.`;
+                errorEl.style.display = 'block';
+                submitBtn.textContent = btnText;
                 submitBtn.disabled = false;
             }
         });
