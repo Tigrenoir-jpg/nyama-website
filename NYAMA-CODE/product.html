@@ -595,7 +595,6 @@
           { label: 'Édition',   value: 'Numérotée & limitée' },
           { label: 'Coupe',     value: 'Unisexe, ample' },
         ],
-        price: '245,00 €',
         edition: 'Pièce numérotée',
         productId: 'ordures-kimono',
         hero:  'assets/IMG_5247.jpg',
@@ -637,7 +636,6 @@
           { label: 'Édition',   value: 'Numérotée & limitée' },
           { label: 'Coupe',     value: 'Unisexe, straight' },
         ],
-        price: '185,00 €',
         edition: 'Pièce numérotée',
         productId: 'ordures-jean',
         hero:  'assets/kim-fond-brun.jpg',
@@ -679,7 +677,6 @@
           { label: 'Édition',   value: 'Numérotée & limitée' },
           { label: 'Coupe',     value: 'Unisexe, oversized' },
         ],
-        price: '155,00 €',
         edition: 'Pièce numérotée',
         productId: 'ordures-chemise',
         hero:  'assets/IMG_5223.jpg',
@@ -721,7 +718,6 @@
           { label: 'Édition',   value: 'Numérotée & limitée' },
           { label: 'Coupe',     value: 'Silhouette longue, fente latérale' },
         ],
-        price: '215,00 €',
         edition: 'Pièce numérotée',
         productId: 'ordures-robe',
         hero:  'assets/IMG_5231.jpg',
@@ -763,7 +759,6 @@
           { label: 'Édition',   value: 'Numérotée & limitée' },
           { label: 'Coupe',     value: 'Ample, multi-poches' },
         ],
-        price: '195,00 €',
         edition: 'Pièce numérotée',
         productId: 'ordures-cargo',
         hero:  'assets/IMG_5271.jpg',
@@ -805,7 +800,6 @@
           { label: 'Édition',   value: 'Numérotée & limitée' },
           { label: 'Dimensions', value: '40 × 45 cm · Anses 60 cm' },
         ],
-        price: '65,00 €',
         edition: 'Pièce numérotée',
         productId: 'ordures-totbag',
         hero:  'assets/IMG_2663.jpg',
@@ -894,7 +888,7 @@
             <p class="prod-desc">${p.desc}</p>
             <div class="prod-specs">${specs}</div>
             <div class="prod-price-row">
-              <span class="prod-price">${p.price}</span>
+              <span class="prod-price">${NyamaCart.formatPrice(p.productId)}</span>
               <span class="prod-edition">${p.edition}</span>
             </div>
             ${p.productId !== 'ordures-totbag' ? `
@@ -962,7 +956,7 @@
         <div class="product-cta-bottom">
           <a href="boutique.html" class="back-link">← Retour à la collection</a>
           <div class="cta-right">
-            <span class="cta-price">${p.price}</span>
+            <span class="cta-price">${NyamaCart.formatPrice(p.productId)}</span>
             <button class="btn-cta-large" onclick="addToCartFromPage()">Acquérir la pièce</button>
           </div>
         </div>

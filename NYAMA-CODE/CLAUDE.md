@@ -104,6 +104,11 @@ Après les scripts, appeler `initNavAuth()` pour afficher l'état de connexion d
 Ne JAMAIS modifier les prix ou noms dans boutique.html, product.html, checkout.html ou compte.html.
 Toujours mettre à jour `products.js`.
 
+**Afficher un prix :**
+- HTML statique : `<p class="prod-price" data-price-id="ordures-kimono">245,00 €</p>` — `cart.js` remplace le texte par le prix de `products.js` au chargement (le texte en dur n'est qu'un secours sans JS).
+- En JS : `NyamaCart.formatPrice('ordures-kimono')` → `"245,00 €"` · `NyamaCart.getPrice(id)` → nombre.
+- ⚠️ Seule copie restante : `functions/create-checkout.ts` (côté serveur, ne peut pas lire products.js) — à synchroniser à la main.
+
 **IDs produits :**
 ```
 ordures-kimono   ordures-jean    ordures-chemise

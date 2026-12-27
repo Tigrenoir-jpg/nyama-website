@@ -303,29 +303,15 @@
     const PAYPAL_CLIENT_ID = 'VOTRE_PAYPAL_CLIENT_ID';
 
     // ══════════════════════════════════════════════════
-    //  CATALOGUE — doit rester synchronisé avec boutique.html
+    //  CATALOGUE — lu depuis products.js (source unique)
     // ══════════════════════════════════════════════════
-    const PRODUCTS = {
-      'ordures-kimono':  { name: 'Le Kimono "Tyémantyé"',   price: 245.0 },
-      'ordures-jean':    { name: 'Le Jean ORdures',          price: 185.0 },
-      'ordures-chemise': { name: 'La Chemise ORdures',       price: 155.0 },
-      'ordures-robe':    { name: 'La Robe ORdures',          price: 215.0 },
-      'ordures-cargo':   { name: 'Le Cargo ORdures',         price: 195.0 },
-      'ordures-totbag':  { name: 'Le Totbag ORdures',        price: 65.0  },
-      'timbre-congo':    { name: 'Tee-shirt Timbre Congo',   price: 35.0  },
-      'timbre-guinee':   { name: 'Tee-shirt Timbre Guinée',  price: 35.0  },
-      'timbre-tunisie':  { name: 'Tee-shirt Timbre Tunisie', price: 35.0  },
-      'timbre-togo':     { name: 'Tee-shirt Timbre Togo',    price: 35.0  },
-    };
-
-    function formatEUR(n) {
-      return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n);
-    }
+    const PRODUCTS = window.__NYAMA_CART_PRODUCTS || {};
+    const formatEUR = NyamaCart.formatEUR;
 
     // ── AFFICHER LE PANIER ──
-    const CART_KEY = 'nyama_cart';
-    const cart = JSON.parse(localStorage.getItem(CART_KEY) || '{}');
-    const entries = Object.entries(cart).filter(([, qty]) => qty > 0);
+    // Les articles absents du catalogue (ancien produit resté dans le panier) sont ignorés.
+    const entries = Object.entries(NyamaCart.loadCart())
+      .filter(([pid, qty]) => qty > 0 && PRODUCTS[pid.split('|')[0]]);
     let orderTotal = 0;
 
     const orderItemsEl = document.getElementById('order-items');
@@ -452,7 +438,8 @@
         },
         onApprove: (data, actions) => {
           return actions.order.capture().then(details => {
-            localStorage.removeItem(CART_KEY);
+            NyamaCart.saveCart({});
+            NyamaCart.syncCartUI();
             document.getElementById('checkout-main').style.display = 'none';
             document.getElementById('checkout-success').style.display = 'block';
             document.getElementById('checkout-success').querySelector('p').innerHTML +=

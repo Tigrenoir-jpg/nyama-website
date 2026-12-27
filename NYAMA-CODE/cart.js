@@ -23,7 +23,11 @@
   }
 
   function cartCount() {
-    return Object.values(loadCart()).reduce((sum, qty) => sum + qty, 0);
+    const products = getProductsMap();
+    const known = Object.keys(products).length;
+    return Object.entries(loadCart())
+      .filter(([pid, qty]) => qty > 0 && (!known || products[pid.split('|')[0]]))
+      .reduce((sum, [, qty]) => sum + qty, 0);
   }
 
   function formatEUR(n) {
@@ -156,8 +160,31 @@
     window.location.href = 'checkout.html';
   }
 
+  // Prix d'un produit, lu depuis products.js (source unique). null si inconnu.
+  function getPrice(productId) {
+    const p = getProductsMap()[productId];
+    return p ? Number(p.price) : null;
+  }
+
+  function formatPrice(productId) {
+    const price = getPrice(productId);
+    return price === null ? '' : formatEUR(price);
+  }
+
+  // Remplit chaque élément [data-price-id="ordures-kimono"] avec le prix de products.js.
+  // Le texte présent dans le HTML ne sert que de secours si le JS ne charge pas.
+  function renderPrices(root = document) {
+    root.querySelectorAll('[data-price-id]').forEach((el) => {
+      const txt = formatPrice(el.dataset.priceId);
+      if (txt) el.textContent = txt;
+    });
+  }
+
   // Expose globally (used by existing inline handlers)
   window.NyamaCart = {
+    getPrice,
+    formatPrice,
+    renderPrices,
     CART_KEY,
     loadCart,
     saveCart,
@@ -200,6 +227,7 @@
       });
     });
     syncCartUI();
+    renderPrices();
   });
 })();
 
